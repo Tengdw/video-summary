@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PostgreSQL 事务与 MVCC 原理 - Video Knowledge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#F7F8FA",
+            "on-tertiary-container": "#ffc7a2",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#cacfff",
+            "surface-container-low": "#f4f2fc",
+            "surface-container-highest": "#e3e1ea",
+            "on-primary-fixed-variant": "#293ca0",
+            "inverse-surface": "#2f3037",
+            "on-background": "#1a1b22",
+            "on-secondary-fixed": "#0f1c2c",
+            "warning": "#885B12",
+            "outline": "#757684",
+            "on-error-container": "#93000a",
+            "surface-tint": "#4355b9",
+            "tertiary-container": "#8f4700",
+            "on-error": "#ffffff",
+            "error": "#AE3434",
+            "surface-dim": "#dbd9e2",
+            "tertiary-fixed-dim": "#ffb784",
+            "secondary-fixed-dim": "#bac7dd",
+            "secondary-container": "#d6e3fa",
+            "text-main": "#18212F",
+            "surface-variant": "#e3e1ea",
+            "on-primary-fixed": "#00105c",
+            "outline-variant": "#c5c5d4",
+            "inverse-primary": "#bac3ff",
+            "on-secondary-fixed-variant": "#3b485a",
+            "text-secondary": "#586578",
+            "tertiary": "#6c3400",
+            "surface": "#FFFFFF",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#24389c",
+            "on-tertiary-fixed-variant": "#713700",
+            "on-secondary": "#ffffff",
+            "secondary": "#525f72",
+            "primary-container": "#3f51b5",
+            "surface-container": "#efedf6",
+            "inverse-on-surface": "#f2eff9",
+            "on-secondary-container": "#586578",
+            "surface-bright": "#fbf8ff",
+            "on-surface-variant": "#454652",
+            "on-surface": "#1a1b22",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#301400",
+            "primary-fixed": "#dee0ff",
+            "secondary-fixed": "#d6e3fa",
+            "success": "#19734A",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#ffdcc6",
+            "primary-fixed-dim": "#bac3ff",
+            "surface-container-high": "#e9e7f0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "code-mono": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "26px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "code-mono": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body-md text-body-md antialiased flex flex-col min-h-[100dvh]">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-[60px] z-30 bg-surface border-b border-outline-variant flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-space-sm">
+<button aria-label="打开导航菜单" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a class="font-headline-lg text-headline-lg text-text-main tracking-tight font-bold" href="#">Video Knowledge</a>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="hidden sm:flex items-center relative w-64">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary text-[20px] pointer-events-none" data-icon="search">search</span>
+<input aria-label="搜索视频、转录或笔记" class="w-full h-[40px] pl-10 pr-3 rounded-xl border border-outline-variant bg-background font-body-sm text-body-sm text-text-main placeholder:text-text-secondary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="搜索视频、转录或笔记..." type="search"/>
+</div>
+<button aria-label="系统设置" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button aria-label="个人资料" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full" type="button">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A clean, minimalist corporate headshot portrait of a software engineer in smart casual attire against a soft neutral light gray studio background, natural even lighting, calm and focused expression, modern professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSIdDJ1lxONdYaIsKx8KRp-QwhOfy_UNiUMxW8wibq9IJgvTTSxVWPpkEXI2NfiO6a9Neg5RSWsRFM01TZsTdTDvu0tRYyO5TrScPFSlFemIHy4Yvt_Ka5q3g0nv2Q3S5yDF9-J8vxSecMXQDkZh3cK5VARAYD7nS_iGpo4t_ug9-LxoQmFR7uGZMDP2IY5m-IcOF1CwCA1hQc268AXVTCnBTIMNg2hI9sDIfWxNN6KxjyTMhIpj9fDY-kSwDjwA"/>
+</button>
+</div>
+</header>
+<!-- Mobile Drawer Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 bg-on-background/40 z-30 hidden md:hidden" id="drawer-backdrop"></div>
+<!-- Layout Shell -->
+<div class="flex pt-[60px] min-h-[100dvh]">
+<!-- SideNavBar -->
+<aside class="fixed md:sticky top-[60px] left-0 z-40 w-[216px] h-[calc(100vh-60px)] bg-surface border-r border-outline-variant flex flex-col py-space-md px-space-sm -translate-x-full md:translate-x-0 transition-transform duration-150 shrink-0" id="side-nav">
+<div class="flex items-center gap-space-sm px-space-sm pb-space-md mb-space-sm border-b border-outline-variant">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="video_library">video_library</span>
+</div>
+<div class="min-w-0">
+<div class="font-body-md text-body-md font-semibold text-text-main leading-tight truncate">工作空间</div>
+<div class="font-body-sm text-body-sm text-text-secondary truncate">个人视频知识库</div>
+</div>
+</div>
+<nav aria-label="主导航" class="flex-1 overflow-y-auto space-y-1">
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>仪表盘</span>
+</a>
+<a aria-current="page" class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm font-semibold bg-surface-container-low transition-colors duration-150 text-primary-container" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="video_library">video_library</span>
+<span>视频库</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="task_alt">task_alt</span>
+<span>任务管理</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span>总结模板</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+<span>模型配置</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>用量统计</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="storage">storage</span>
+<span>存储管理</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-space-sm px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>系统设置</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 bg-background py-space-lg px-space-md md:px-space-xl">
+<div class="max-w-[760px]">
+<!-- Top Action Row -->
+<div class="flex items-center justify-between mb-space-md">
+<a class="min-h-[44px] inline-flex items-center gap-space-xs px-space-sm -ml-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-main transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+<span>返回视频库</span>
+</a>
+<button aria-label="更多" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-space-xs px-space-sm rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-main transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_horiz">more_horiz</span>
+<span class="hidden sm:inline">更多</span>
+</button>
+</div>
+<!-- Header -->
+<div class="mb-space-lg">
+<h1 class="font-headline-lg text-headline-lg text-text-main mb-space-xs">PostgreSQL 事务与 MVCC 原理</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">YouTube · 28:36 · 技术教程</p>
+</div>
+<!-- 16:9 Video Player -->
+<section aria-label="视频播放器" class="mb-space-lg rounded-xl overflow-hidden border border-outline-variant bg-surface">
+<div class="relative aspect-video w-full bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="A clean, high-resolution technical lecture slide explaining PostgreSQL MVCC architecture, featuring crisp white background, structured indigo and slate blue diagrams of Tuples with xmin and xmax fields, Transaction Snapshots, and Visibility rules, minimalist corporate academic presentation style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3YzIVQzaU6ALWArZIGUVmJ00iTKFqYUUUgN_O8TRNINFyY1WG69lYjOTO84h07b2cEdNS_jiDVBSdEelSkFWaPypYq4YBP77pmHjXwwlMmpPTCoaQyTX2JPxtLfyFUVU_5wxWqRtUjJGG_NbxctSf5sMCGwxV6RVkDtSolMHLdKmSZ4vWi5ZkSFvOEoB3qUq4uqB-jt0ZMg0RcFKcIWwdyqioGrOP3pGIft6aF63KmAlLrSWnHQWJ-lc5mZ_Ksg"/>
+</div>
+<!-- Player Controls Bar -->
+<div class="h-[48px] bg-surface border-t border-outline-variant px-space-sm flex items-center gap-space-sm">
+<button aria-label="播放或暂停" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-text-main hover:bg-surface-container-low transition-colors duration-150" id="play-toggle" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="play_arrow" id="play-icon">play_arrow</span>
+</button>
+<div class="flex-1 flex items-center gap-space-sm">
+<div aria-label="播放进度" aria-valuemax="1716" aria-valuemin="0" aria-valuenow="532" class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden cursor-pointer" role="slider">
+<div class="h-full bg-primary-container rounded-full" id="progress-fill" style="width: 31%;"></div>
+</div>
+<span class="font-code-mono text-code-mono text-text-secondary shrink-0" id="time-display">08:52 / 28:36</span>
+</div>
+<div class="flex items-center">
+<button aria-label="音量" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-text-secondary hover:bg-surface-container-low hover:text-text-main transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="volume_up">volume_up</span>
+</button>
+<button aria-label="全屏" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-text-secondary hover:bg-surface-container-low hover:text-text-main transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Navigation Tabs -->
+<div class="border-b border-outline-variant mb-space-lg">
+<nav aria-label="视频内容标签" class="flex items-center gap-space-lg overflow-x-auto no-scrollbar">
+<button class="tab-btn min-h-[44px] shrink-0 px-space-xs border-b-2 border-primary-container font-body-sm text-body-sm font-semibold text-primary-container transition-colors duration-150" data-tab="summary" type="button">
+              内容总结
+            </button>
+<button class="tab-btn min-h-[44px] shrink-0 px-space-xs border-b-2 border-transparent font-body-sm text-body-sm text-text-secondary hover:text-text-main transition-colors duration-150" data-tab="timeline" type="button">
+              时间线
+            </button>
+<button class="tab-btn min-h-[44px] shrink-0 px-space-xs border-b-2 border-transparent font-body-sm text-body-sm text-text-secondary hover:text-text-main transition-colors duration-150" data-tab="transcript" type="button">
+              原始转录
+            </button>
+<button class="tab-btn min-h-[44px] shrink-0 px-space-xs border-b-2 border-transparent font-body-sm text-body-sm text-text-secondary hover:text-text-main transition-colors duration-150" data-tab="glossary" type="button">
+              术语
+            </button>
+</nav>
+</div>
+<!-- Tab Content: 内容总结 -->
+<div class="tab-panel bg-surface border border-outline-variant rounded-xl p-space-lg" id="tab-summary">
+<!-- Section 1: 内容概述 -->
+<section class="pb-space-lg">
+<h2 class="font-body-md text-body-md font-semibold text-text-main mb-space-sm">内容概述</h2>
+<p class="font-body-md text-body-md text-text-main">
+              本视频介绍 PostgreSQL 的多版本并发控制机制，包括事务快照、数据可见性、行版本管理以及 VACUUM 的作用。
+            </p>
+</section>
+<hr class="border-outline-variant"/>
+<!-- Section 2: 核心知识点 -->
+<section class="pt-space-lg">
+<h2 class="font-body-md text-body-md font-semibold text-text-main mb-space-md">核心知识点</h2>
+<div class="space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-baseline gap-space-xs sm:gap-space-md">
+<button class="seek-btn min-h-[44px] sm:min-h-0 inline-flex items-center font-code-mono text-code-mono text-primary-container hover:underline shrink-0 text-left" data-seek="02:15" type="button">
+                  02:15
+                </button>
+<p class="font-body-md text-body-md text-text-main">
+<strong class="font-semibold">MVCC 的基本原理</strong>：解释行版本（Tuple）中的 xmin、xmax 系统字段，以及更新操作通过插入新版本并标记旧版本实现非阻塞读写。
+                </p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline gap-space-xs sm:gap-space-md">
+<button class="seek-btn min-h-[44px] sm:min-h-0 inline-flex items-center font-code-mono text-code-mono text-primary-container hover:underline shrink-0 text-left" data-seek="08:52" type="button">
+                  08:52
+                </button>
+<p class="font-body-md text-body-md text-text-main">
+<strong class="font-semibold">事务快照与可见性</strong>：说明事务启动时获取的快照结构，以及引擎如何依据活跃事务列表判断元组对当前事务的可见性。
+                </p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline gap-space-xs sm:gap-space-md">
+<button class="seek-btn min-h-[44px] sm:min-h-0 inline-flex items-center font-code-mono text-code-mono text-primary-container hover:underline shrink-0 text-left" data-seek="19:30" type="button">
+                  19:30
+                </button>
+<p class="font-body-md text-body-md text-text-main">
+<strong class="font-semibold">VACUUM 垃圾回收</strong>：阐述死元组的产生原因、常规清理与空间回收机制，以及预防事务 ID 回卷的方法。
+                </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Secondary Tab Panels (Hidden by default) -->
+<div class="tab-panel hidden bg-surface border border-outline-variant rounded-xl p-space-lg" id="tab-timeline">
+<p class="font-body-sm text-body-sm text-text-secondary">时间线内容将在选中“时间线”标签时显示。</p>
+</div>
+<div class="tab-panel hidden bg-surface border border-outline-variant rounded-xl p-space-lg" id="tab-transcript">
+<p class="font-body-sm text-body-sm text-text-secondary">原始转录文本将在选中“原始转录”标签时显示。</p>
+</div>
+<div class="tab-panel hidden bg-surface border border-outline-variant rounded-xl p-space-lg" id="tab-glossary">
+<p class="font-body-sm text-body-sm text-text-secondary">相关术语解释将在选中“术语”标签时显示。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sideNav = document.getElementById('side-nav');
+      const backdrop = document.getElementById('drawer-backdrop');
+
+      function toggleDrawer(open) {
+        if (open) {
+          sideNav.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+        } else {
+          sideNav.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isClosed = sideNav.classList.contains('-translate-x-full');
+          toggleDrawer(isClosed);
+        });
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener('click', function () {
+          toggleDrawer(false);
+        });
+      }
+
+      const playToggle = document.getElementById('play-toggle');
+      const playIcon = document.getElementById('play-icon');
+      let isPlaying = false;
+      if (playToggle && playIcon) {
+        playToggle.addEventListener('click', function () {
+          isPlaying = !isPlaying;
+          playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        });
+      }
+
+      const timeDisplay = document.getElementById('time-display');
+      const seekBtns = document.querySelectorAll('.seek-btn');
+      seekBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const ts = btn.getAttribute('data-seek');
+          if (timeDisplay && ts) {
+            timeDisplay.textContent = ts + ' / 28:36';
+          }
+        });
+      });
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            b.classList.remove('border-primary-container', 'text-primary-container', 'font-semibold');
+            b.classList.add('border-transparent', 'text-text-secondary');
+          });
+          btn.classList.remove('border-transparent', 'text-text-secondary');
+          btn.classList.add('border-primary-container', 'text-primary-container', 'font-semibold');
+
+          tabPanels.forEach(function (panel) {
+            if (panel.id === 'tab-' + target) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body></html>

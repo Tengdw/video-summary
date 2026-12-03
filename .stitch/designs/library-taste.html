@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>视频库 - Video Knowledge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#bac3ff",
+            "surface-container": "#efedf6",
+            "on-primary-fixed": "#00105c",
+            "on-tertiary": "#ffffff",
+            "success": "#19734A",
+            "surface": "#FFFFFF",
+            "surface-container-highest": "#e3e1ea",
+            "surface-variant": "#e3e1ea",
+            "primary": "#3F51B5",
+            "on-surface": "#18212F",
+            "on-tertiary-container": "#ffc7a2",
+            "inverse-primary": "#bac3ff",
+            "tertiary": "#6c3400",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#d6e3fa",
+            "text-secondary": "#586578",
+            "on-primary-container": "#cacfff",
+            "primary-fixed": "#dee0ff",
+            "secondary-container": "#d6e3fa",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#713700",
+            "error-container": "#ffdad6",
+            "surface-bright": "#fbf8ff",
+            "text-main": "#18212F",
+            "on-background": "#18212F",
+            "secondary-fixed-dim": "#bac7dd",
+            "tertiary-container": "#8f4700",
+            "error": "#AE3434",
+            "outline": "#757684",
+            "surface-container-low": "#f4f2fc",
+            "on-tertiary-fixed": "#301400",
+            "surface-dim": "#dbd9e2",
+            "on-primary-fixed-variant": "#293ca0",
+            "on-secondary-fixed": "#0f1c2c",
+            "on-surface-variant": "#586578",
+            "inverse-on-surface": "#f2eff9",
+            "outline-variant": "#DBDFE5",
+            "on-secondary-container": "#586578",
+            "surface-tint": "#3F51B5",
+            "warning": "#885B12",
+            "tertiary-fixed": "#ffdcc6",
+            "secondary": "#525f72",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb784",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#3b485a",
+            "surface-container-high": "#e9e7f0",
+            "inverse-surface": "#2f3037",
+            "primary-container": "#3F51B5",
+            "background": "#F7F8FA"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "sans": ["Geist", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+            "body-sm": ["Geist", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+            "headline-lg": ["Geist", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+            "body-md": ["Geist", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+            "code-mono": ["Geist Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["clamp(1.375rem, 2vw, 1.625rem)", { "lineHeight": "1.35", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "code-mono": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .font-code-mono {
+      font-family: "Geist Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #3F51B5;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F7F8FA] text-[#18212F] font-sans antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-[60px] z-30 bg-[#FFFFFF] border-b border-[#DBDFE5] flex justify-between items-center w-full px-6">
+<div class="flex items-center gap-3">
+<button aria-label="打开导航菜单" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[8px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<a class="text-[18px] text-[#18212F] tracking-tight font-semibold rounded-[8px]" href="#">Video Knowledge</a>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center relative w-64 md:w-72">
+<span class="material-symbols-outlined absolute left-3 text-[#586578] pointer-events-none text-[20px]">search</span>
+<input aria-label="全局搜索" class="w-full min-h-[44px] pl-10 pr-3 py-1.5 bg-[#FFFFFF] border border-[#DBDFE5] rounded-[8px] text-[13px] text-[#18212F] placeholder:text-[#586578] focus:border-[#3F51B5] focus:ring-0 transition-colors duration-[120ms]" placeholder="全局搜索..." type="search"/>
+</div>
+<button aria-label="设置" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[8px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" type="button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button aria-label="用户头像" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full overflow-hidden active:translate-y-[1px] transition-transform duration-[120ms]" type="button">
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover border border-[#DBDFE5]" data-alt="Minimalist professional portrait avatar of a software researcher in a bright, clean modern studio setting. Soft natural lighting, neutral light gray background, crisp focus, subtle indigo accent on collar, matching a clean light-mode corporate productivity workspace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5HQx7E7ZbaqG2Cg1J7DWVrepDLMI0UqaXcKvg4Dt-1eoSNai-MmzSMX1KpX_Q2jZ03i2RaipordYohKr15GHBzSbgVWj1eEu0OAQ7kUtTN0oM9o6XiIi0_9pJolE_7721qU9dr3QL00P7u6LN39z7vBjh-oVKJsZTdrKc6hsC_ezPnIArNcsApkmnnzxXPEI3ZaIhRTgVZQgIPWLpICcoxwvyMp5P8xSbzLFxUNcVMWR4JmgfQEQ6fBwJhRBFZw"/>
+</button>
+</div>
+</header>
+<!-- Mobile Drawer Backdrop -->
+<div class="fixed inset-0 bg-[#18212F]/30 z-40 hidden md:hidden transition-opacity duration-[120ms]" id="drawer-backdrop"></div>
+<!-- SideNavBar -->
+<aside class="fixed top-[60px] left-0 bottom-0 w-[216px] z-50 md:z-20 bg-[#FFFFFF] border-r border-[#DBDFE5] flex flex-col h-[calc(100dvh-60px)] py-4 px-2 -translate-x-full md:translate-x-0 transition-transform duration-[120ms] overflow-y-auto" id="side-nav">
+<!-- Group 1: 工作空间 -->
+<div class="mb-6">
+<div class="px-3 mb-2 text-[13px] font-semibold text-[#586578]">工作空间</div>
+<nav aria-label="工作空间导航" class="flex flex-col gap-1">
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>仪表盘</span>
+</a>
+<a aria-current="page" class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] bg-[#3F51B5]/10 text-[#3F51B5] font-semibold transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">video_library</span>
+<span>视频库</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+<span>任务管理</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>总结模板</span>
+</a>
+</nav>
+</div>
+<!-- Group 2: 系统管理 -->
+<div>
+<div class="px-3 mb-2 text-[13px] font-semibold text-[#586578]">系统管理</div>
+<nav aria-label="系统管理导航" class="flex flex-col gap-1">
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>模型配置</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>用量统计</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">storage</span>
+<span>存储管理</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-[8px] text-[13px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] transition-colors duration-[120ms]" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>系统设置</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pt-[60px] md:pl-[216px] min-h-[100dvh]">
+<div class="max-w-5xl px-4 sm:px-8 py-8">
+<!-- Top Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h1 class="text-[clamp(1.375rem,2vw,1.625rem)] font-semibold text-[#18212F]">视频库</h1>
+<button class="min-h-[44px] px-4 py-2 bg-[#3F51B5] text-[#FFFFFF] rounded-[8px] text-[13px] font-medium inline-flex items-center gap-2 hover:bg-[#354497] active:translate-y-[1px] transition-all duration-[120ms]" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>添加视频</span>
+</button>
+</div>
+<!-- Filter & Search Bar -->
+<div class="bg-[#FFFFFF] border border-[#DBDFE5] rounded-[8px] p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#586578] pointer-events-none text-[20px]">search</span>
+<input aria-label="搜索视频标题或作者" class="w-full min-h-[44px] pl-10 pr-3 py-2 bg-[#FFFFFF] border border-[#DBDFE5] rounded-[8px] text-[13px] text-[#18212F] placeholder:text-[#586578] focus:border-[#3F51B5] focus:ring-0 transition-colors duration-[120ms]" id="video-search" placeholder="搜索视频标题或作者" type="search"/>
+</div>
+<div aria-label="平台筛选" class="inline-flex items-center bg-[#F7F8FA] border border-[#DBDFE5] rounded-[8px] p-1 self-start sm:self-auto" role="group">
+<button aria-pressed="true" class="filter-btn min-h-[36px] px-4 rounded-[8px] text-[13px] font-medium bg-[#FFFFFF] text-[#3F51B5] shadow-sm active:translate-y-[1px] transition-all duration-[120ms]" data-filter="all" type="button">全部</button>
+<button aria-pressed="false" class="filter-btn min-h-[36px] px-4 rounded-[8px] text-[13px] font-medium text-[#586578] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" data-filter="YouTube" type="button">YouTube</button>
+<button aria-pressed="false" class="filter-btn min-h-[36px] px-4 rounded-[8px] text-[13px] font-medium text-[#586578] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" data-filter="Bilibili" type="button">Bilibili</button>
+</div>
+</div>
+<!-- Video List -->
+<div class="bg-[#FFFFFF] border border-[#DBDFE5] rounded-[8px] overflow-hidden">
+<ul class="divide-y divide-[#DBDFE5]" id="video-list">
+<!-- Item 1 -->
+<li class="video-item p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F8FA]/60 transition-colors duration-[120ms]" data-platform="YouTube" data-title="PostgreSQL 事务与 MVCC 原理">
+<div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
+<div class="relative w-full sm:w-44 aspect-video rounded-[8px] overflow-hidden bg-[#F7F8FA] shrink-0 border border-[#DBDFE5]">
+<img alt="PostgreSQL 事务与 MVCC 原理" class="w-full h-full object-cover" data-alt="Clean minimalist technical architecture diagram on a crisp white and soft slate background, illustrating PostgreSQL database transaction isolation and MVCC version chains with neat indigo blue nodes and thin connecting lines. Bright, high-key modern corporate software documentation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADhmvHUwZOLUCVn-No83NDA4SYgeHuNCIYFRXNn8UmCUMBQoKf9hJZRwzrienrrK0TXc9xJp4jdwVv-LQwsYwvjBj6xJJ8cChVkWgf-XzsUswfgcQGnSekpMpNcWEldG_-T_MD3KR9G6V3q9sWYO0A4DEZP9GUBiGTzQ4lWzUI6_N9Av0aZqL1phK8sAU8XlhAQjAG_imqcEAyxIob2SxzaUWVioHByetduAIOWGjRFCdShS1jVJHctyGtoUmw_A"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#18212F]/85 text-[#FFFFFF] font-code-mono text-[11px] leading-none">28:36</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="inline-block text-[16px] leading-[24px] font-semibold text-[#18212F] hover:text-[#3F51B5] rounded-[8px] transition-colors duration-[120ms]" href="#">PostgreSQL 事务与 MVCC 原理</a>
+<div class="mt-1 flex items-center gap-2 text-[13px] leading-[18px] text-[#586578]">
+<span>YouTube</span>
+<span aria-hidden="true">·</span>
+<span class="font-code-mono text-[13px]">28:36</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+<span class="text-[13px] font-medium text-[#19734A]">已完成</span>
+<button aria-label="更多操作" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[8px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" type="button">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</li>
+<!-- Item 2 -->
+<li class="video-item p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F8FA]/60 transition-colors duration-[120ms]" data-platform="Bilibili" data-title="AI Agent 架构设计与实践">
+<div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
+<div class="relative w-full sm:w-44 aspect-video rounded-[8px] overflow-hidden bg-[#F7F8FA] shrink-0 border border-[#DBDFE5]">
+<img alt="AI Agent 架构设计与实践" class="w-full h-full object-cover" data-alt="Modern system architecture demonstration slide on a bright light-mode canvas, showing modular AI Agent orchestration blocks, memory loops, and tool-calling pipelines in clean indigo and cool gray tones. Crisp corporate engineering presentation style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkUt5QMU9TGzArh9OrgtKllU-67i7A4qOX2Im85LCf7Ea4rhaSpWb3dsEaA8kU-9tjYZRahzoLMX6Jkpu35cpjZ2Qh-MFPq6-EZYfWJAoGzQ163TWhvDfA-7P2kqtAOiiIlXGhche-ipNvv2wHE6VVf38aLYXFy_bo3QL_npREWzD7Kb0_p-fpitfvg0c5yXotCM7e6fQt-pAiigK_z7wecRVZjhR5Zn9FObvBCmpWOWLb6WJNG3Sk6hebgpA-kw"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#18212F]/85 text-[#FFFFFF] font-code-mono text-[11px] leading-none">42:18</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="inline-block text-[16px] leading-[24px] font-semibold text-[#18212F] hover:text-[#3F51B5] rounded-[8px] transition-colors duration-[120ms]" href="#">AI Agent 架构设计与实践</a>
+<div class="mt-1 flex items-center gap-2 text-[13px] leading-[18px] text-[#586578]">
+<span>Bilibili</span>
+<span aria-hidden="true">·</span>
+<span class="font-code-mono text-[13px]">42:18</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+<span class="text-[13px] font-medium text-[#885B12]">总结中</span>
+<button aria-label="更多操作" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[8px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" type="button">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</li>
+<!-- Item 3 -->
+<li class="video-item p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F8FA]/60 transition-colors duration-[120ms]" data-platform="YouTube" data-title="技术分享直播录播">
+<div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
+<div class="relative w-full sm:w-44 aspect-video rounded-[8px] overflow-hidden bg-[#F7F8FA] shrink-0 border border-[#DBDFE5]">
+<img alt="技术分享直播录播" class="w-full h-full object-cover" data-alt="Clean developer screen recording frame from a technical livestream, featuring a light-themed code editor and terminal window with structured layout, subtle indigo syntax highlights, and crisp typography in a calm, professional workspace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnfqjR4k1jWO46WMhQtoKoFP_a-Jgen3wsh_kzvj_tYoaIJ_Ob9GCchb8m7cWhlFRipNQkFj3K4QvPrqciDmZEndQkgj1wTCsNvoWi-qnR-vtHC8sbX0ES1R3h4YmmMI4x-cGBThh4dUu953Dj4diZnjLZEVP1Gi9SG4ClHRX5P5-RwD-Ury6KsOc9mVSe5lQc7WoV-X4n3B_tCQu9MM05uCTq7_l_0s3SO6RhA6JE49bf_002Qvelgud0o4HquQ"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#18212F]/85 text-[#FFFFFF] font-code-mono text-[11px] leading-none">62:41</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="inline-block text-[16px] leading-[24px] font-semibold text-[#18212F] hover:text-[#3F51B5] rounded-[8px] transition-colors duration-[120ms]" href="#">技术分享直播录播</a>
+<div class="mt-1 flex items-center gap-2 text-[13px] leading-[18px] text-[#586578]">
+<span>YouTube</span>
+<span aria-hidden="true">·</span>
+<span class="font-code-mono text-[13px]">62:41</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+<span class="text-[13px] font-medium text-[#885B12]">转录中</span>
+<button aria-label="更多操作" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[8px] text-[#586578] hover:bg-[#F7F8FA] hover:text-[#18212F] active:translate-y-[1px] transition-all duration-[120ms]" type="button">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</main>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sideNav = document.getElementById('side-nav');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    function toggleDrawer(open) {
+      if (open) {
+        sideNav.classList.remove('-translate-x-full');
+        drawerBackdrop.classList.remove('hidden');
+      } else {
+        sideNav.classList.add('-translate-x-full');
+        drawerBackdrop.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isClosed = sideNav.classList.contains('-translate-x-full');
+      toggleDrawer(isClosed);
+    });
+
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('video-search');
+    const videoItems = document.querySelectorAll('.video-item');
+    let activePlatform = 'all';
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      videoItems.forEach(item => {
+        const platform = item.dataset.platform;
+        const title = item.dataset.title.toLowerCase();
+        const matchesPlatform = activePlatform === 'all' || platform === activePlatform;
+        const matchesQuery = !query || title.includes(query);
+        item.classList.toggle('hidden', !(matchesPlatform && matchesQuery));
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePlatform = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          b.classList.toggle('bg-[#FFFFFF]', isSelected);
+          b.classList.toggle('text-[#3F51B5]', isSelected);
+          b.classList.toggle('shadow-sm', isSelected);
+          b.classList.toggle('text-[#586578]', !isSelected);
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
+</body></html>

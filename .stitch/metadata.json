@@ -78,6 +78,20 @@
       "deviceType": "DESKTOP",
       "html": "designs/settings.html",
       "preview": "designs/settings.png"
+    },
+    {
+      "screenId": "a93f69fc3d0642d1ac45754cc3916081",
+      "title": "视频库（新版）",
+      "deviceType": "DESKTOP",
+      "html": "designs/library-taste.html",
+      "preview": "designs/library-taste.png"
+    },
+    {
+      "screenId": "9a666460adb942fb98a6d5a999b2b411",
+      "title": "视频详情（新版）",
+      "deviceType": "DESKTOP",
+      "html": "designs/detail-taste.html",
+      "preview": "designs/detail-taste.png"
     }
   ],
   "designSystem": {
