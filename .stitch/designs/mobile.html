@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PostgreSQL 事务与 MVCC 原理</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1a1b22",
+            "surface-container-low": "#f4f2fc",
+            "outline": "#757684",
+            "secondary-fixed": "#d6e3fa",
+            "text-main": "#18212F",
+            "text-secondary": "#586578",
+            "surface-dim": "#dbd9e2",
+            "inverse-primary": "#bac3ff",
+            "on-primary-container": "#cacfff",
+            "secondary-fixed-dim": "#bac7dd",
+            "on-background": "#1a1b22",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "warning": "#885B12",
+            "secondary": "#525f72",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e3e1ea",
+            "surface-container": "#efedf6",
+            "primary-fixed-dim": "#bac3ff",
+            "on-primary-fixed-variant": "#293ca0",
+            "tertiary": "#6c3400",
+            "tertiary-fixed": "#ffdcc6",
+            "tertiary-container": "#8f4700",
+            "success": "#19734A",
+            "primary-container": "#3f51b5",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#4355b9",
+            "inverse-on-surface": "#f2eff9",
+            "on-surface-variant": "#454652",
+            "on-secondary-fixed": "#0f1c2c",
+            "on-tertiary": "#ffffff",
+            "surface": "#FFFFFF",
+            "background": "#F7F8FA",
+            "surface-container-highest": "#e3e1ea",
+            "inverse-surface": "#2f3037",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#00105c",
+            "surface-container-high": "#e9e7f0",
+            "surface-bright": "#fbf8ff",
+            "on-tertiary-fixed": "#301400",
+            "primary-fixed": "#dee0ff",
+            "tertiary-fixed-dim": "#ffb784",
+            "on-secondary-fixed-variant": "#3b485a",
+            "primary": "#24389c",
+            "on-secondary-container": "#586578",
+            "on-tertiary-fixed-variant": "#713700",
+            "outline-variant": "#c5c5d4",
+            "secondary-container": "#d6e3fa",
+            "on-tertiary-container": "#ffc7a2",
+            "on-error": "#ffffff",
+            "error": "#AE3434"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "code-mono": [
+              "JetBrains Mono"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "code-mono": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "26px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .reading-body {
+      line-height: 1.75;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-text-main antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] bg-surface min-h-screen flex flex-col relative">
+<!-- 顶部紧凑导航栏 -->
+<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant flex justify-between items-center w-full px-space-md h-14">
+<button aria-label="返回" class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface active:scale-95 transition-all duration-150 py-1 pr-2 rounded-xl" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-body-sm text-body-sm font-medium">返回</span>
+</button>
+<button aria-label="菜单" class="flex items-center justify-center w-9 h-9 text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-150 rounded-xl" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col">
+<!-- 视频标题与元信息区 -->
+<section class="px-space-md pt-space-md pb-space-sm">
+<h1 class="font-headline-lg text-[20px] leading-[28px] font-bold text-text-main tracking-tight">
+          PostgreSQL 事务与 MVCC 原理
+        </h1>
+<div class="mt-space-sm flex items-center justify-between gap-space-sm">
+<p class="font-body-sm text-body-sm text-text-secondary">
+            YouTube · 28:36 · 技术教程
+          </p>
+<div class="relative">
+<select aria-label="选择版本" class="appearance-none bg-surface border border-outline-variant rounded-xl pl-2.5 pr-7 py-1 font-body-sm text-body-sm text-text-main focus:outline-none focus:border-primary-container transition-colors cursor-pointer">
+<option selected="" value="v2">版本 v2</option>
+<option value="v1">版本 v1</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-text-secondary pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+</section>
+<!-- 16:9 视频播放器 -->
+<section class="px-space-md py-space-sm">
+<div class="relative w-full aspect-video bg-inverse-surface rounded-xl overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, high-resolution technical architecture diagram slide illustrating PostgreSQL MVCC multi-version concurrency control, showing transaction snapshots, tuple headers with xmin and xmax fields, and memory pages on a crisp light-mode background with indigo and slate blue accents, professional corporate software engineering presentation style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVGK7pZzdWL7j77SX2RyT7JnwBB3-g8rveNITrSH41Rvc3IWcySJUhIlbkQloXAO84ux8vGYyKWnW-1xmodM8VzpzXxw6gdXjiG2qWncCjXc-XMfHnXJs9CrAHZvfnvCGkATRdnarWrG0y3JGlbMWZb9710Nj5rdzZ3SgbPbrW8MKqhcyVJT6S8KSvIf8_Pi7QDPtT0Zft9YaHzV4Ei4slzm11HEIJFqMTz9BhFgvf3bxyPbH9iZzdCsjtL1kIuA"/>
+<!-- 播放器底部控制栏 -->
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/60 to-transparent pt-6 pb-2.5 px-3 flex flex-col gap-2">
+<!-- 进度条 -->
+<div class="w-full h-1 bg-surface/30 rounded-full overflow-hidden cursor-pointer" id="progress-track">
+<div class="h-full bg-primary-container w-[31%] rounded-full transition-all duration-200" id="progress-fill"></div>
+</div>
+<!-- 控制按钮与时间码 -->
+<div class="flex items-center justify-between text-on-primary">
+<div class="flex items-center gap-3">
+<button aria-label="播放或暂停" class="flex items-center justify-center hover:text-primary-fixed transition-colors" id="play-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" id="play-icon">play_arrow</span>
+</button>
+<span class="font-code-mono text-code-mono text-on-primary tracking-tight" id="player-time">08:52 / 28:36</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="音量" class="flex items-center justify-center hover:text-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+<button aria-label="全屏" class="flex items-center justify-center hover:text-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 横向阅读标签栏 -->
+<nav aria-label="阅读视图切换" class="border-b border-outline-variant px-space-md mt-space-xs overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-6 min-w-max">
+<button class="tab-btn py-2.5 font-body-sm text-body-sm font-semibold text-primary-container border-b-2 border-primary-container transition-colors" data-tab="summary" type="button">
+            内容总结
+          </button>
+<button class="tab-btn py-2.5 font-body-sm text-body-sm font-medium text-text-secondary border-b-2 border-transparent hover:text-text-main transition-colors" data-tab="timeline" type="button">
+            时间线
+          </button>
+<button class="tab-btn py-2.5 font-body-sm text-body-sm font-medium text-text-secondary border-b-2 border-transparent hover:text-text-main transition-colors" data-tab="transcript" type="button">
+            原始转录
+          </button>
+<button class="tab-btn py-2.5 font-body-sm text-body-sm font-medium text-text-secondary border-b-2 border-transparent hover:text-text-main transition-colors" data-tab="glossary" type="button">
+            术语
+          </button>
+</div>
+</nav>
+<!-- 单列自适应阅读区 -->
+<article class="px-space-md py-space-lg flex-1">
+<!-- 内容概述 -->
+<section class="mb-space-lg">
+<h2 class="font-body-sm text-body-sm font-semibold text-text-secondary mb-space-sm">
+            内容概述
+          </h2>
+<p class="font-body-md text-body-md text-text-main reading-body">
+            本视频系统讲解了 PostgreSQL 如何通过多版本并发控制（MVCC）实现高并发下的读写不阻塞。课程从行版本（Tuple）的底层存储结构切入，深入剖析了事务快照（Snapshot）的可见性判断规则，并结合生产实践阐明了 VACUUM 机制如何清理过期元组及预防事务 ID 回卷。
+          </p>
+</section>
+<!-- 分段要点 -->
+<section>
+<h2 class="font-body-sm text-body-sm font-semibold text-text-secondary mb-space-sm">
+            分段要点
+          </h2>
+<div class="divide-y divide-outline-variant/60">
+<!-- 要点 1 -->
+<div class="py-3.5 first:pt-1">
+<div class="flex items-baseline gap-2.5 mb-1.5">
+<button class="timestamp-btn font-code-mono text-code-mono text-primary-container hover:underline shrink-0" data-progress="8%" data-time="02:15" type="button">
+                  02:15
+                </button>
+<h3 class="font-body-md text-body-md font-semibold text-text-main">
+                  MVCC 基本原理
+                </h3>
+</div>
+<p class="font-body-md text-body-md text-text-main reading-body">
+                解释行版本（Tuple）中的 <code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">xmin</code>、<code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">xmax</code> 系统字段，以及更新（UPDATE）操作在底层实际上是插入新版本并将旧版本标记为过期，而非原地覆盖。
+              </p>
+</div>
+<!-- 要点 2 -->
+<div class="py-3.5">
+<div class="flex items-baseline gap-2.5 mb-1.5">
+<button class="timestamp-btn font-code-mono text-code-mono text-primary-container hover:underline shrink-0" data-progress="31%" data-time="08:52" type="button">
+                  08:52
+                </button>
+<h3 class="font-body-md text-body-md font-semibold text-text-main">
+                  事务快照与可见性
+                </h3>
+</div>
+<p class="font-body-md text-body-md text-text-main reading-body">
+                说明事务启动时获取的快照（Snapshot）结构（包含 <code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">xmin</code>、<code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">xmax</code> 与活跃事务列表 <code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">xip_list</code>），以及引擎据此判断某个元组对当前事务是否可见。
+              </p>
+</div>
+<!-- 要点 3 -->
+<div class="py-3.5 last:pb-0">
+<div class="flex items-baseline gap-2.5 mb-1.5">
+<button class="timestamp-btn font-code-mono text-code-mono text-primary-container hover:underline shrink-0" data-progress="68%" data-time="19:30" type="button">
+                  19:30
+                </button>
+<h3 class="font-body-md text-body-md font-semibold text-text-main">
+                  VACUUM 垃圾回收
+                </h3>
+</div>
+<p class="font-body-md text-body-md text-text-main reading-body">
+                阐述死元组（Dead Tuple）的产生原因、常规 <code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">VACUUM</code> 与 <code class="font-code-mono text-code-mono bg-surface-container px-1.5 py-0.5 rounded-lg text-text-main">VACUUM FULL</code> 在锁粒度与空间回收上的区别，以及 Autovacuum 的触发阈值与防事务 ID 回卷机制。
+              </p>
+</div>
+</div>
+</section>
+</article>
+</main>
+</div>
+<script>
+    // 播放/暂停状态切换
+    const playToggle = document.getElementById('play-toggle');
+    const playIcon = document.getElementById('play-icon');
+    let isPlaying = false;
+
+    playToggle.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    });
+
+    // 点击时间码联动播放器时间与进度
+    const playerTime = document.getElementById('player-time');
+    const progressFill = document.getElementById('progress-fill');
+    document.querySelectorAll('.timestamp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const time = btn.getAttribute('data-time');
+        const progress = btn.getAttribute('data-progress');
+        playerTime.textContent = `${time} / 28:36`;
+        progressFill.style.width = progress;
+      });
+    });
+
+    // 标签栏激活状态切换
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => {
+          b.classList.remove('text-primary-container', 'border-primary-container', 'font-semibold');
+          b.classList.add('text-text-secondary', 'border-transparent', 'font-medium');
+        });
+        btn.classList.remove('text-text-secondary', 'border-transparent', 'font-medium');
+        btn.classList.add('text-primary-container', 'border-primary-container', 'font-semibold');
+      });
+    });
+  </script>
+</body></html>

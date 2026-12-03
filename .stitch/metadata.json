@@ -1,0 +1,90 @@
+{
+  "projectId": "9991938326673548793",
+  "title": "Video Knowledge · 视频总结管理后台",
+  "screens": [
+    {
+      "screenId": "3002b2a5e3e645a8a7455db0e5ff5ccd",
+      "title": "视频库",
+      "deviceType": "DESKTOP",
+      "html": "designs/library.html",
+      "preview": "designs/library.png"
+    },
+    {
+      "screenId": "01c5f4b9203745b788e10c1e5bacdafb",
+      "title": "添加视频",
+      "deviceType": "DESKTOP",
+      "html": "designs/add.html",
+      "preview": "designs/add.png"
+    },
+    {
+      "screenId": "6a68cb589d4c463780a9a3ca46dde73c",
+      "title": "视频详情",
+      "deviceType": "DESKTOP",
+      "html": "designs/detail.html",
+      "preview": "designs/detail.png"
+    },
+    {
+      "screenId": "8fd623ce343944faa3dc738509f733a0",
+      "title": "视频详情（移动端）",
+      "deviceType": "MOBILE",
+      "html": "designs/mobile.html",
+      "preview": "designs/mobile.png"
+    },
+    {
+      "screenId": "17112561e4c14b8aa58cec67f1750534",
+      "title": "任务管理",
+      "deviceType": "DESKTOP",
+      "html": "designs/jobs.html",
+      "preview": "designs/jobs.png"
+    },
+    {
+      "screenId": "b823f448a9084b1c90c4fca473899e2a",
+      "title": "模型配置",
+      "deviceType": "DESKTOP",
+      "html": "designs/providers.html",
+      "preview": "designs/providers.png"
+    },
+    {
+      "screenId": "66b84515748e4b9386a83e411799602d",
+      "title": "仪表盘",
+      "deviceType": "DESKTOP",
+      "html": "designs/dashboard.html",
+      "preview": "designs/dashboard.png"
+    },
+    {
+      "screenId": "9eb36e71f68a424a857715018e43e542",
+      "title": "总结模板",
+      "deviceType": "DESKTOP",
+      "html": "designs/templates.html",
+      "preview": "designs/templates.png"
+    },
+    {
+      "screenId": "23726d12e17a4ac1ab9535d3256f230f",
+      "title": "用量统计",
+      "deviceType": "DESKTOP",
+      "html": "designs/usage.html",
+      "preview": "designs/usage.png"
+    },
+    {
+      "screenId": "cae71e7059b04f3ca4e409f8c76a2a6d",
+      "title": "存储管理",
+      "deviceType": "DESKTOP",
+      "html": "designs/storage.html",
+      "preview": "designs/storage.png"
+    },
+    {
+      "screenId": "f562c10e56174c79acf7264c0bd6f5dd",
+      "title": "系统设置",
+      "deviceType": "DESKTOP",
+      "html": "designs/settings.html",
+      "preview": "designs/settings.png"
+    }
+  ],
+  "designSystem": {
+    "primaryColor": "#3F51B5",
+    "secondaryColor": "#586578",
+    "backgroundColor": "#F7F8FA",
+    "fontFamily": "system-ui, sans-serif",
+    "assetId": "704ddc24904a46ec912cfe03975923f9"
+  }
+}

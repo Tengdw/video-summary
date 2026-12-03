@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>仪表盘 - Video Knowledge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "tertiary": "#6c3400",
+            "error": "#AE3434",
+            "on-tertiary-fixed": "#301400",
+            "warning": "#885B12",
+            "error-container": "#ffdad6",
+            "surface-tint": "#4355b9",
+            "secondary-fixed-dim": "#bac7dd",
+            "on-secondary": "#ffffff",
+            "on-background": "#1a1b22",
+            "background": "#F7F8FA",
+            "tertiary-fixed": "#ffdcc6",
+            "on-secondary-container": "#586578",
+            "surface-bright": "#fbf8ff",
+            "primary-container": "#3f51b5",
+            "on-primary-fixed-variant": "#293ca0",
+            "surface-container": "#efedf6",
+            "tertiary-container": "#8f4700",
+            "on-error-container": "#93000a",
+            "secondary-container": "#d6e3fa",
+            "primary-fixed": "#dee0ff",
+            "on-surface-variant": "#454652",
+            "on-primary-fixed": "#00105c",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#713700",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2f3037",
+            "on-secondary-fixed-variant": "#3b485a",
+            "outline-variant": "#c5c5d4",
+            "on-surface": "#1a1b22",
+            "surface-variant": "#e3e1ea",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#bac3ff",
+            "secondary-fixed": "#d6e3fa",
+            "surface-container-highest": "#e3e1ea",
+            "success": "#19734A",
+            "secondary": "#525f72",
+            "on-primary-container": "#cacfff",
+            "outline": "#757684",
+            "surface": "#FFFFFF",
+            "inverse-primary": "#bac3ff",
+            "on-tertiary-container": "#ffc7a2",
+            "surface-container-high": "#e9e7f0",
+            "on-secondary-fixed": "#0f1c2c",
+            "text-main": "#18212F",
+            "text-secondary": "#586578",
+            "surface-dim": "#dbd9e2",
+            "tertiary-fixed-dim": "#ffb784",
+            "primary": "#24389c",
+            "surface-container-low": "#f4f2fc",
+            "inverse-on-surface": "#f2eff9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "code-mono": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "26px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ],
+            "code-mono": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased">
+<div class="min-h-screen flex flex-col">
+<!-- TopNavBar (60px height) -->
+<header class="h-[60px] bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-30 border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">smart_display</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-text-main dark:text-inverse-on-surface tracking-tight">Video Knowledge</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative w-80">
+<span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-background border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main placeholder:text-text-secondary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="搜索视频、转录或笔记..." type="text"/>
+</div>
+<button aria-label="系统设置" class="w-9 h-9 rounded-xl flex items-center justify-center text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low flex-shrink-0">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A clean, modern portrait avatar of a young East Asian researcher in a minimalist light-mode studio setting. Soft diffused daylight illuminates the subject against a neutral off-white background with subtle cool slate-blue accents, conveying calm focus, organization, and professional productivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7nLs2y6QkKNpAOR0IVy-imNSJ_2sLI-3ZTpJ973ys57TH4f6tV1a4-emQeRXtn73yegJ4v3uHspPEX52epVovV3fa98Mj46pksvCedcDxXTQvMHxpJrsYTEJV4V-4mN5RyVaM3EIpHgVG9_p1q05Pu_bt8dopPOedJ_4mC2KdjZrrAM3N5wJLbdY94eBf7LzIxDtP48jcb1WToVuthHLMsVd__vvCbXuKLH75Owk8JhIFN39kvKx5-vL-mY9_XQ"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar (216px fixed left) -->
+<aside class="w-[216px] shrink-0 bg-surface dark:bg-inverse-surface docked left-0 border-r border-outline-variant dark:border-outline flex flex-col py-space-md px-space-sm min-h-[calc(100vh-60px)]">
+<div class="mb-space-md">
+<div class="px-space-sm mb-space-xs">
+<p class="font-body-sm text-body-sm font-medium text-text-secondary">工作空间</p>
+</div>
+<nav aria-label="工作空间导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl bg-primary-fixed/50 text-primary dark:text-inverse-primary font-semibold font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>仪表盘</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">video_library</span>
+<span>视频库</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+<span>任务管理</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>总结模板</span>
+</a>
+</nav>
+</div>
+<div class="border-t border-outline-variant/60 my-space-xs"></div>
+<div class="mt-space-sm">
+<div class="px-space-sm mb-space-xs">
+<p class="font-body-sm text-body-sm font-medium text-text-secondary">系统管理</p>
+</div>
+<nav aria-label="系统管理导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>模型配置</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>用量统计</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">storage</span>
+<span>存储管理</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface font-body-sm text-body-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>系统设置</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto px-space-sm pt-space-md border-t border-outline-variant/60">
+<div class="font-body-sm text-body-sm text-text-secondary">个人视频知识库</div>
+<div class="font-code-mono text-code-mono text-text-secondary/80 mt-0.5">v2.4.0</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 p-space-lg max-w-[1240px]">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-text-main">仪表盘</h1>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">个人知识库处理概览与近期任务状态</p>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded-xl font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>添加视频</span>
+</button>
+</div>
+<!-- Top 4 Core Metric Cards -->
+<section class="grid grid-cols-4 gap-space-md mb-space-lg">
+<div class="bg-surface border border-outline-variant rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">近 7 天处理视频</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container">video_library</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-text-main">18 个</span>
+<span class="font-body-sm text-body-sm text-success font-medium">较上周 +3</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">当前任务状态</span>
+<span class="material-symbols-outlined text-[20px] text-warning">pending_actions</span>
+</div>
+<div class="mt-3 flex items-center gap-2 flex-wrap">
+<span class="font-body-md text-body-md font-semibold text-text-main">2 个处理中</span>
+<span class="text-outline-variant">/</span>
+<span class="font-body-md text-body-md font-semibold text-error">1 个失败</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">近 7 天识别时长</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container">schedule</span>
+</div>
+<div class="mt-3">
+<span class="font-headline-lg text-headline-lg text-text-main font-code-mono">6h 42m</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">本地存储占用</span>
+<span class="material-symbols-outlined text-[20px] text-text-secondary">storage</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline justify-between">
+<span class="font-body-md text-body-md font-semibold text-text-main font-code-mono">18.4 GB</span>
+<span class="font-code-mono text-code-mono text-text-secondary">/ 100 GB</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 18.4%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Two-Column Workspace: Tasks & Recent Videos -->
+<div class="grid grid-cols-1 gap-space-lg">
+<!-- 待关注任务 -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-space-lg py-space-md border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-body-md text-body-md font-semibold text-text-main">待关注任务</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary font-code-mono text-code-mono">3</span>
+</div>
+<a class="font-body-sm text-body-sm text-primary-container hover:text-primary font-medium transition-colors duration-150" href="#">查看全部任务</a>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Failed Task -->
+<div class="px-space-lg py-space-md flex items-center justify-between gap-space-md hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md font-medium text-text-main truncate">AI Agent 架构设计与实践</span>
+<span class="px-2 py-0.5 rounded-xl bg-error-container text-on-error-container font-body-sm text-body-sm font-medium shrink-0">总结失败</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1">阶段：内容总结 API 响应超时 120s</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-main hover:bg-surface-container-low font-body-sm text-body-sm font-medium transition-colors duration-150" type="button">
+                    查看日志
+                  </button>
+<button class="px-3 py-1.5 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-body-sm text-body-sm font-medium transition-colors duration-150" type="button">
+                    重试
+                  </button>
+</div>
+</div>
+<!-- Transcribing Task -->
+<div class="px-space-lg py-space-md flex items-center justify-between gap-space-md hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md font-medium text-text-main truncate">2025 大模型推理优化深度解析</span>
+<span class="px-2 py-0.5 rounded-xl bg-primary-fixed text-on-primary-fixed font-body-sm text-body-sm font-medium shrink-0">转录中</span>
+</div>
+<div class="flex items-center gap-3 mt-2 max-w-md">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 68%;"></div>
+</div>
+<span class="font-code-mono text-code-mono text-text-secondary">68%</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-body-sm text-body-sm text-text-secondary">预计剩余 1m 20s</span>
+</div>
+</div>
+<!-- Queued Task -->
+<div class="px-space-lg py-space-md flex items-center justify-between gap-space-md hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md font-medium text-text-main truncate">Rust 异步编程实战：Tokio 底层原理</span>
+<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-text-secondary font-body-sm text-body-sm font-medium shrink-0">队列等待</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">等待前序转录任务完成后自动开始</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-secondary hover:text-text-main hover:bg-surface-container-low font-body-sm text-body-sm transition-colors duration-150" type="button">
+                    取消
+                  </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 最近完成的视频 -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-space-lg py-space-md border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-body-md text-body-md font-semibold text-text-main">最近完成的视频</h2>
+<a class="font-body-sm text-body-sm text-primary-container hover:text-primary font-medium transition-colors duration-150" href="#">进入视频库</a>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Video Item 1 -->
+<div class="px-space-lg py-space-md flex items-center justify-between gap-space-md hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0 flex-1">
+<div class="relative w-36 aspect-video rounded-xl overflow-hidden bg-surface-container-high shrink-0 border border-outline-variant/60">
+<img alt="Video thumbnail" class="w-full h-full object-cover" data-alt="A clean 16:9 technical presentation slide thumbnail showing a minimalist system architecture diagram for AI software engineering. Crisp white background, subtle slate-gray grid lines, and deep indigo accent nodes, matching a calm, modern light-mode knowledge workspace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5DIyNgW90fo8RgLpuxuFutkMhPrItC_RPnEUzDyY0fo8Fofh0s0Zeb-I5TF6xO3KOH5gCTYnCzUe7mVBxfeplW7iZyxMScBQaSqMbNGDdUKSdbmTDVaXsWCAxloiT4PIfvDbUmk7gZcEOkZ5P38c19HEPHuEJn5-Nfr_vOouZN0INS8BqL93rpx0Q-RO3rB_zwqmgiwcPkagQsZwK0o3U7fYy2V6ec_GmpwwqBus-V8xzMG06NbyrtntRpaWcJQ"/>
+<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-code-mono text-[11px] leading-none">24:18</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-body-md text-body-md font-medium text-text-main truncate">Claude Code 与现代软件工程工作流重构</h3>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-text-secondary">
+<span>YouTube</span>
+<span>·</span>
+<span class="font-code-mono text-code-mono">24:18</span>
+<span>·</span>
+<span>今天 14:32 完成</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2.5 py-0.5 rounded-xl bg-success/10 text-success font-body-sm text-body-sm font-medium">已完成</span>
+<button class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-main hover:bg-surface-container-low font-body-sm text-body-sm font-medium transition-colors duration-150" type="button">
+                    查看总结
+                  </button>
+</div>
+</div>
+<!-- Video Item 2 -->
+<div class="px-space-lg py-space-md flex items-center justify-between gap-space-md hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0 flex-1">
+<div class="relative w-36 aspect-video rounded-xl overflow-hidden bg-surface-container-high shrink-0 border border-outline-variant/60">
+<img alt="Video thumbnail" class="w-full h-full object-cover" data-alt="A 16:9 minimalist UI design workshop thumbnail featuring clean typography layouts, wireframe cards, and balanced spacing grids on a bright off-white canvas with soft indigo highlights, evoking focused productivity and modern corporate clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP2SPl0Betwf1uceJD9U6qJnzHliKmE-LAvmkbXPTr_ILMwrkkrAaID9AUmsJQsrKH2qEMdN1s8vN0OrhTZs8fC9A3KOjCaBxAS5aCyhuJgZrdzLrOOWklnz87BgAacvNPoaP4hFx_X-d3g3Y3BqthVGeaIEVSp7vwZfE6aARGdcndJDLv8ig5KmTguhBdNpZ1bQwPKhnPsIvETGUh1ED_42etXvcNPxyegkUEKF-B9N17qPHXKtBuX6EFohpNNQ"/>
+<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-code-mono text-[11px] leading-none">18:45</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-body-md text-body-md font-medium text-text-main truncate">Bento Grid 与高信息密度控制台界面设计规范</h3>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-text-secondary">
+<span>Bilibili</span>
+<span>·</span>
+<span class="font-code-mono text-code-mono">18:45</span>
+<span>·</span>
+<span>昨天 21:15 完成</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2.5 py-0.5 rounded-xl bg-success/10 text-success font-body-sm text-body-sm font-medium">已完成</span>
+<button class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-main hover:bg-surface-container-low font-body-sm text-body-sm font-medium transition-colors duration-150" type="button">
+                    查看总结
+                  </button>
+</div>
+</div>
+<!-- Video Item 3 -->
+<div class="px-space-lg py-space-md flex items-center justify-between gap-space-md hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0 flex-1">
+<div class="relative w-36 aspect-video rounded-xl overflow-hidden bg-surface-container-high shrink-0 border border-outline-variant/60">
+<img alt="Video thumbnail" class="w-full h-full object-cover" data-alt="A 16:9 data engineering lecture thumbnail showing clean vector database indexing curves and structured pipeline blocks in cool slate-blue and indigo tones on a crisp white studio background, conveying calm technical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJyJ8aUdYEbsZYKu7K3xcWtVcxxEMXCPYxOodMmTO8ogZp07rxCAaZSzsmc-0on2ATkYtYocpK1o-t784D0DRRo-TfFYJdxSkrKc_A8WvRfPTzXhizQDUCjEfzW38ErU-HOuszif_Jgo_Cft2X0fjmkhya1Rpf7deseeUrFHpOOvQNlvo44r00egPGkOTWlT-g3Oma-uknvjKNb1D8VryoBuq_0HMFaDC38UGvwo4gOYaYLVPsfY-38zYiCXGc8Q"/>
+<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-code-mono text-[11px] leading-none">32:10</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-body-md text-body-md font-medium text-text-main truncate">本地向量数据库检索优化与 RAG 评估体系</h3>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-text-secondary">
+<span>本地上传</span>
+<span>·</span>
+<span class="font-code-mono text-code-mono">32:10</span>
+<span>·</span>
+<span>昨天 16:04 完成</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2.5 py-0.5 rounded-xl bg-success/10 text-success font-body-sm text-body-sm font-medium">已完成</span>
+<button class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-main hover:bg-surface-container-low font-body-sm text-body-sm font-medium transition-colors duration-150" type="button">
+                    查看总结
+                  </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</body></html>

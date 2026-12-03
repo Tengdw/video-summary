@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>任务管理 - Video Knowledge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#AE3434",
+            "inverse-primary": "#bac3ff",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fbf8ff",
+            "on-tertiary-container": "#ffc7a2",
+            "tertiary-container": "#8f4700",
+            "warning": "#885B12",
+            "secondary-fixed": "#d6e3fa",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#0f1c2c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#00105c",
+            "on-tertiary-fixed": "#301400",
+            "on-surface-variant": "#454652",
+            "on-surface": "#1a1b22",
+            "inverse-on-surface": "#f2eff9",
+            "error-container": "#ffdad6",
+            "secondary-container": "#d6e3fa",
+            "outline": "#757684",
+            "tertiary-fixed-dim": "#ffb784",
+            "on-background": "#1a1b22",
+            "tertiary-fixed": "#ffdcc6",
+            "on-error-container": "#93000a",
+            "surface-dim": "#dbd9e2",
+            "on-secondary-fixed-variant": "#3b485a",
+            "on-secondary": "#ffffff",
+            "primary-container": "#3f51b5",
+            "surface-variant": "#e3e1ea",
+            "background": "#F7F8FA",
+            "text-main": "#18212F",
+            "surface-container-highest": "#e3e1ea",
+            "primary-fixed-dim": "#bac3ff",
+            "primary": "#24389c",
+            "surface-container": "#efedf6",
+            "primary-fixed": "#dee0ff",
+            "surface-tint": "#4355b9",
+            "inverse-surface": "#2f3037",
+            "tertiary": "#6c3400",
+            "on-tertiary": "#ffffff",
+            "success": "#19734A",
+            "surface-container-high": "#e9e7f0",
+            "text-secondary": "#586578",
+            "secondary-fixed-dim": "#bac7dd",
+            "secondary": "#525f72",
+            "on-tertiary-fixed-variant": "#713700",
+            "on-primary-fixed-variant": "#293ca0",
+            "on-primary-container": "#cacfff",
+            "on-secondary-container": "#586578",
+            "surface": "#FFFFFF",
+            "outline-variant": "#c5c5d4",
+            "surface-container-low": "#f4f2fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "code-mono": [
+              "JetBrains Mono"
+            ],
+            "headline-lg": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "code-mono": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "26px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar (60px fixed) -->
+<header class="fixed top-0 left-0 right-0 z-30 h-[60px] bg-surface border-b border-outline-variant flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="smart_display" style="font-size: 18px;">smart_display</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-text-main tracking-tight">Video Knowledge</span>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- Search Bar -->
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" data-icon="search" style="font-size: 18px;">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-background border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main placeholder:text-text-secondary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="搜索视频、转录或笔记..." type="text"/>
+</div>
+<!-- Settings Icon Button -->
+<button aria-label="系统设置" class="w-9 h-9 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<!-- User Avatar -->
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A clean, minimalist studio portrait of an East Asian software engineer in smart-casual attire against a soft neutral light gray background, illuminated by even natural daylight. The aesthetic is modern, professional, and calm, matching a light-mode productivity workspace with subtle cool slate and indigo undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDknIdiyirSsrQ5g5b9oudNPYkF1HYeZKaQgXKe2YdTSinn9DnQEEFZo8aPWcc5LN1N9zlosIdyz0S72FaIbB5dx95YHtoT7hePgzzAeSYjIesF8Dzy01KMRBFM4awmpbm8oAJWXYKDQgUkFDFU2SHLNQLMBmwjRjUxeRPwBrXWSD4fvmgfSloxM9w2_DosUaK-EojQB60yLzYmO0h_wExboNQrNhZPl3tMBM-VE30zvCrffg1TRja24Qq0Cm4HeA"/>
+</div>
+</div>
+</header>
+<!-- Main Shell -->
+<div class="pt-[60px] flex min-h-screen">
+<!-- SideNavBar (216px fixed left) -->
+<aside class="fixed top-[60px] left-0 bottom-0 w-[216px] bg-surface border-r border-outline-variant flex flex-col justify-between py-space-md px-space-sm z-20 overflow-y-auto">
+<nav class="flex flex-col gap-space-lg">
+<!-- Group: 工作空间 -->
+<div>
+<div class="px-3 mb-space-xs">
+<div class="font-body-sm text-body-sm font-semibold text-text-secondary">工作空间</div>
+<div class="font-body-sm text-body-sm text-text-secondary/80">个人视频知识库</div>
+</div>
+<ul class="mt-space-sm flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>仪表盘</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+<span>视频库</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm bg-primary-fixed/60 text-primary-container font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="task_alt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span>任务管理</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>总结模板</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Group: 系统管理 -->
+<div>
+<div class="px-3 mb-space-xs">
+<div class="font-body-sm text-body-sm font-semibold text-text-secondary">系统管理</div>
+</div>
+<ul class="mt-space-xs flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span>模型配置</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>用量统计</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="storage">storage</span>
+<span>存储管理</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>系统设置</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[216px] flex-1 p-space-lg">
+<div class="max-w-[1160px] mx-auto flex flex-col gap-space-lg">
+<!-- Page Header -->
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg text-headline-lg text-text-main">任务管理</h1>
+</div>
+<!-- Task List Card -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 px-space-lg py-3 bg-background border-b border-outline-variant font-body-sm text-body-sm font-medium text-text-secondary">
+<div class="col-span-4">视频名称</div>
+<div class="col-span-2">状态</div>
+<div class="col-span-1">当前阶段</div>
+<div class="col-span-2">实际模型配置</div>
+<div class="col-span-2">更新时间</div>
+<div class="col-span-1 text-right">操作</div>
+</div>
+<!-- Task Rows -->
+<div class="divide-y divide-outline-variant">
+<!-- Row 1: AI Agent 架构设计与实践 (Expanded by default) -->
+<div class="task-item" data-expanded="true">
+<div class="grid grid-cols-12 gap-4 px-space-lg py-4 items-center hover:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="toggleTask(this)">
+<div class="col-span-4 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-text-secondary shrink-0" data-icon="play_circle">play_circle</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-main truncate">AI Agent 架构设计与实践</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
+<span class="font-body-sm text-body-sm font-medium text-error">总结失败</span>
+</div>
+<div class="col-span-1 font-body-sm text-body-sm text-text-secondary truncate">内容总结</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary truncate">Whisper Large-v3 / DeepSeek-V3</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary">2025-05-14 10:48</div>
+<div class="col-span-1 flex justify-end">
+<button class="inline-flex items-center gap-1 font-body-sm text-body-sm text-primary-container font-medium hover:underline" type="button">
+<span class="toggle-label">收起</span>
+<span class="material-symbols-outlined toggle-icon transition-transform duration-150 rotate-180" data-icon="expand_more" style="font-size: 18px;">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Expanded Detail Panel -->
+<div class="task-detail bg-background/60 border-t border-outline-variant px-space-lg py-space-lg flex flex-col gap-space-md">
+<!-- Top Failure Alert Bar -->
+<div class="flex items-start gap-3 p-space-md rounded-xl bg-error-container/50 border border-error/25 text-error">
+<span class="material-symbols-outlined shrink-0 mt-0.5" data-icon="error">error</span>
+<div class="flex flex-col gap-1">
+<div class="font-body-sm text-body-sm font-semibold text-error">总结失败原因</div>
+<div class="font-body-sm text-body-sm text-on-error-container">
+                      模型 API 响应超时（ReadTimeout: 120s），上下文长度超出当前所选模型限制或上游服务暂时不可用。
+                    </div>
+</div>
+</div>
+<!-- Stage Timeline -->
+<div class="bg-surface border border-outline-variant rounded-xl p-space-md">
+<div class="font-body-sm text-body-sm font-semibold text-text-main mb-space-sm">分阶段记录</div>
+<div class="flex flex-col gap-3">
+<!-- Stage 1 -->
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant/60">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-success" data-icon="check_circle" style="font-size: 18px;">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium text-text-main">1. 视频下载与音频提取</span>
+</div>
+<div class="font-body-sm text-body-sm text-text-secondary">
+                        已完成（耗时 <span class="font-code-mono text-code-mono">18s</span>，输出 <span class="font-code-mono text-code-mono">42.1 MB</span> MP3）
+                      </div>
+</div>
+<!-- Stage 2 -->
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant/60">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-success" data-icon="check_circle" style="font-size: 18px;">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium text-text-main">2. 语音转录（ASR: Whisper Large-v3）</span>
+</div>
+<div class="font-body-sm text-body-sm text-text-secondary">
+                        已完成（耗时 <span class="font-code-mono text-code-mono">2m 14s</span>，生成 <span class="font-code-mono text-code-mono">12,480</span> 字转录文本）
+                      </div>
+</div>
+<!-- Stage 3 -->
+<div class="flex items-center justify-between py-1.5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="cancel" style="font-size: 18px;">cancel</span>
+<span class="font-body-sm text-body-sm font-medium text-error">3. 内容总结（LLM: DeepSeek-V3）</span>
+</div>
+<div class="font-body-sm text-body-sm text-error">
+                        失败（耗时 <span class="font-code-mono text-code-mono">120s</span>，触发超时重试上限）
+                      </div>
+</div>
+</div>
+</div>
+<!-- Sanitized Execution Logs -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-space-md py-2 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-medium text-text-secondary">执行日志（已脱敏）</span>
+<span class="font-code-mono text-code-mono text-text-secondary">task_id: vk_20250514_9a31</span>
+</div>
+<pre class="p-space-md font-code-mono text-code-mono text-on-surface-variant overflow-x-auto leading-relaxed">[2025-05-14 10:45:42] INFO  asr.worker: Whisper Large-v3 finished. tokens=12480, oss_uri=oss://vk-temp-bucket/audio/20250514/9a31_extract.mp3
+[2025-05-14 10:45:43] INFO  llm.client: Dispatching summary request model=deepseek-chat api_key=sk-****8f2a context_chars=12480
+[2025-05-14 10:47:43] WARN  llm.client: Attempt 1/2 failed: httpx.ReadTimeout: The read operation timed out (120.0s)
+[2025-05-14 10:48:00] ERROR task.runner: Summary stage aborted after max retries (endpoint=https://api.deepseek.com/v1/chat/completions)</pre>
+</div>
+<!-- Bottom Action Bar -->
+<div class="flex items-center justify-end gap-space-sm pt-1">
+<button class="px-4 py-2 rounded-xl border border-outline-variant bg-surface text-text-main font-body-sm text-body-sm font-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+                    阅读转录
+                  </button>
+<button class="px-4 py-2 rounded-xl bg-primary-container text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150" type="button">
+                    更换模型重新总结
+                  </button>
+</div>
+</div>
+</div>
+<!-- Row 2: PostgreSQL 事务与 MVCC 原理 -->
+<div class="task-item" data-expanded="false">
+<div class="grid grid-cols-12 gap-4 px-space-lg py-4 items-center hover:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="toggleTask(this)">
+<div class="col-span-4 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-text-secondary shrink-0" data-icon="play_circle">play_circle</span>
+<span class="font-body-sm text-body-sm font-medium text-text-main truncate">PostgreSQL 事务与 MVCC 原理</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+<span class="font-body-sm text-body-sm font-medium text-success">已完成</span>
+</div>
+<div class="col-span-1 font-body-sm text-body-sm text-text-secondary truncate">总结完成</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary truncate">Whisper Large-v3 / Claude 3.5 Sonnet</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary">2025-05-14 10:22</div>
+<div class="col-span-1 flex justify-end">
+<button class="inline-flex items-center gap-1 font-body-sm text-body-sm text-text-secondary hover:text-text-main" type="button">
+<span class="toggle-label">展开</span>
+<span class="material-symbols-outlined toggle-icon transition-transform duration-150" data-icon="expand_more" style="font-size: 18px;">expand_more</span>
+</button>
+</div>
+</div>
+<div class="task-detail hidden bg-background/60 border-t border-outline-variant px-space-lg py-space-md">
+<div class="font-body-sm text-body-sm text-text-secondary">任务已全部完成，共生成 8,920 字转录文本与结构化知识笔记。</div>
+</div>
+</div>
+<!-- Row 3: 技术分享直播录播 -->
+<div class="task-item" data-expanded="false">
+<div class="grid grid-cols-12 gap-4 px-space-lg py-4 items-center hover:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="toggleTask(this)">
+<div class="col-span-4 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-text-secondary shrink-0" data-icon="play_circle">play_circle</span>
+<span class="font-body-sm text-body-sm font-medium text-text-main truncate">技术分享直播录播</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span class="font-body-sm text-body-sm font-medium text-primary-container">转录中</span>
+</div>
+<div class="col-span-1 font-body-sm text-body-sm text-text-secondary truncate">语音转录</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary truncate">Whisper Large-v3 / GPT-4o</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary">2025-05-14 11:05</div>
+<div class="col-span-1 flex justify-end">
+<button class="inline-flex items-center gap-1 font-body-sm text-body-sm text-text-secondary hover:text-text-main" type="button">
+<span class="toggle-label">展开</span>
+<span class="material-symbols-outlined toggle-icon transition-transform duration-150" data-icon="expand_more" style="font-size: 18px;">expand_more</span>
+</button>
+</div>
+</div>
+<div class="task-detail hidden bg-background/60 border-t border-outline-variant px-space-lg py-space-md">
+<div class="font-body-sm text-body-sm text-text-secondary">正在执行 Whisper Large-v3 语音转录（当前进度 64%）。</div>
+</div>
+</div>
+<!-- Row 4: Rust 异步运行时 Tokio 源码解析 -->
+<div class="task-item" data-expanded="false">
+<div class="grid grid-cols-12 gap-4 px-space-lg py-4 items-center hover:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="toggleTask(this)">
+<div class="col-span-4 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-text-secondary shrink-0" data-icon="play_circle">play_circle</span>
+<span class="font-body-sm text-body-sm font-medium text-text-main truncate">Rust 异步运行时 Tokio 源码解析</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-warning shrink-0"></span>
+<span class="font-body-sm text-body-sm font-medium text-warning">等待中</span>
+</div>
+<div class="col-span-1 font-body-sm text-body-sm text-text-secondary truncate">队列等待</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary truncate">Whisper Large-v3 / DeepSeek-V3</div>
+<div class="col-span-2 font-code-mono text-code-mono text-text-secondary">2025-05-14 11:12</div>
+<div class="col-span-1 flex justify-end">
+<button class="inline-flex items-center gap-1 font-body-sm text-body-sm text-text-secondary hover:text-text-main" type="button">
+<span class="toggle-label">展开</span>
+<span class="material-symbols-outlined toggle-icon transition-transform duration-150" data-icon="expand_more" style="font-size: 18px;">expand_more</span>
+</button>
+</div>
+</div>
+<div class="task-detail hidden bg-background/60 border-t border-outline-variant px-space-lg py-space-md">
+<div class="font-body-sm text-body-sm text-text-secondary">任务已加入处理队列，等待可用工作节点分配。</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    function toggleTask(rowEl) {
+      const item = rowEl.closest('.task-item');
+      const detail = item.querySelector('.task-detail');
+      const label = item.querySelector('.toggle-label');
+      const icon = item.querySelector('.toggle-icon');
+      const isExpanded = item.getAttribute('data-expanded') === 'true';
+
+      if (isExpanded) {
+        item.setAttribute('data-expanded', 'false');
+        detail.classList.add('hidden');
+        label.textContent = '展开';
+        icon.classList.remove('rotate-180');
+      } else {
+        item.setAttribute('data-expanded', 'true');
+        detail.classList.remove('hidden');
+        label.textContent = '收起';
+        icon.classList.add('rotate-180');
+      }
+    }
+  </script>
+</body></html>

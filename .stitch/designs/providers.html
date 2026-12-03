@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>模型配置 - Video Knowledge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e9e7f0",
+            "surface": "#FFFFFF",
+            "secondary": "#525f72",
+            "error": "#AE3434",
+            "on-secondary-fixed-variant": "#3b485a",
+            "primary-container": "#3f51b5",
+            "on-background": "#1a1b22",
+            "on-secondary-container": "#586578",
+            "outline-variant": "#c5c5d4",
+            "success": "#19734A",
+            "tertiary": "#6c3400",
+            "surface-container-highest": "#e3e1ea",
+            "surface-tint": "#4355b9",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#301400",
+            "surface-dim": "#dbd9e2",
+            "on-tertiary-container": "#ffc7a2",
+            "text-main": "#18212F",
+            "on-surface": "#1a1b22",
+            "on-tertiary-fixed-variant": "#713700",
+            "primary": "#24389c",
+            "secondary-fixed-dim": "#bac7dd",
+            "on-primary": "#ffffff",
+            "text-secondary": "#586578",
+            "inverse-surface": "#2f3037",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#0f1c2c",
+            "on-primary-container": "#cacfff",
+            "on-surface-variant": "#454652",
+            "inverse-on-surface": "#f2eff9",
+            "secondary-container": "#d6e3fa",
+            "surface-variant": "#e3e1ea",
+            "surface-container-low": "#f4f2fc",
+            "surface-bright": "#fbf8ff",
+            "on-error": "#ffffff",
+            "outline": "#757684",
+            "tertiary-container": "#8f4700",
+            "on-primary-fixed-variant": "#293ca0",
+            "secondary-fixed": "#d6e3fa",
+            "primary-fixed": "#dee0ff",
+            "on-primary-fixed": "#00105c",
+            "inverse-primary": "#bac3ff",
+            "tertiary-fixed": "#ffdcc6",
+            "tertiary-fixed-dim": "#ffb784",
+            "background": "#F7F8FA",
+            "surface-container": "#efedf6",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "warning": "#885B12",
+            "primary-fixed-dim": "#bac3ff",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "code-mono": [
+              "JetBrains Mono"
+            ],
+            "body-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "26px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "code-mono": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (60px height, docked full-width top-0) -->
+<header class="fixed top-0 left-0 right-0 h-[60px] bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline z-30 flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="smart_display">smart_display</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-text-main dark:text-inverse-on-surface tracking-tight">Video Knowledge</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" data-icon="search">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-background border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-150" placeholder="搜索视频、转录或笔记..." type="text"/>
+</div>
+<button class="p-2 rounded-xl text-text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 flex items-center justify-center" title="系统设置" type="button">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A clean, minimalist professional portrait avatar of a software researcher in a bright, modern light-mode studio setting. Soft natural lighting illuminates the subject against a neutral off-white background with subtle cool slate tones, matching a refined corporate productivity workspace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2CV_WmT1y-lNhSgyqmRw-m1ehb21tZKEOMz9MagW4cGuPTlDaRykcN_zenNurnSF8IzFbxtlSD9ee5C6lR9AUTsExy10xn2LDgRk7vFzw-IK1ZcujwXI5aT9ML74bgw0wLG2CmqNyVgGYaqqN4wLvax4xuH2KPO5Fya50e0oDlBrV8GKjINKa77CqqrR1jA8PwUIsRwu4lhy8ZACLubzHU7qYmyM3sPS9TTudUBQubWPhGan0mBm_VtZaztyfRQ"/>
+</div>
+</header>
+<!-- Main Shell Wrapper -->
+<div class="flex pt-[60px] min-h-screen">
+<!-- SideNavBar (216px wide, fixed left) -->
+<aside class="fixed left-0 top-[60px] bottom-0 w-[216px] bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-20 flex flex-col py-space-md px-space-sm overflow-y-auto">
+<nav class="flex flex-col gap-space-lg">
+<!-- Group 1: 工作空间 -->
+<div>
+<div class="px-space-sm mb-space-xs font-body-sm text-body-sm text-text-secondary font-medium">
+            工作空间
+          </div>
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>仪表盘</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+<span>视频库</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+<span>任务管理</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>总结模板</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Group 2: 系统管理 -->
+<div>
+<div class="px-space-sm mb-space-xs font-body-sm text-body-sm text-text-secondary font-medium">
+            系统管理
+          </div>
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm bg-primary-fixed text-primary-container dark:text-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span>模型配置</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>用量统计</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="storage">storage</span>
+<span>存储管理</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>系统设置</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 ml-[216px] p-space-xl max-w-[1224px]">
+<!-- Page Header -->
+<div class="mb-space-lg">
+<h1 class="font-headline-lg text-headline-lg text-text-main">模型配置</h1>
+</div>
+<!-- Section 1: ASR 语音识别模型 -->
+<section class="bg-surface border border-outline-variant rounded-xl mb-space-lg overflow-hidden">
+<div class="flex items-center justify-between px-space-lg py-space-md border-b border-outline-variant">
+<h2 class="font-body-md text-body-md font-semibold text-text-main">ASR 语音识别模型</h2>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-container text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150" onclick="openModal('新增 ASR 配置')" type="button">
+<span>+ 新增 ASR 配置</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background border-b border-outline-variant font-body-sm text-body-sm text-text-secondary">
+<th class="py-3 px-space-lg font-medium">配置名称</th>
+<th class="py-3 px-space-md font-medium">供应商</th>
+<th class="py-3 px-space-md font-medium">协议/接入方式</th>
+<th class="py-3 px-space-md font-medium">模型</th>
+<th class="py-3 px-space-md font-medium">状态/默认</th>
+<th class="py-3 px-space-md font-medium">启用开关</th>
+<th class="py-3 px-space-lg font-medium text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">OpenAI Whisper 云端</td>
+<td class="py-3.5 px-space-md text-text-secondary">OpenAI</td>
+<td class="py-3.5 px-space-md text-text-secondary">OpenAI STT</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">whisper-1</code>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-primary-fixed text-primary font-body-sm text-body-sm font-medium">默认</span>
+</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑 ASR 配置：OpenAI Whisper 云端')" type="button">编辑</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">通义千问 Qwen-ASR（华东）</td>
+<td class="py-3.5 px-space-md text-text-secondary">阿里云百炼</td>
+<td class="py-3.5 px-space-md text-text-secondary">Qwen-ASR（地域：cn-hangzhou · OSS：oss://vk-temp-audio）</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">qwen-audio-asr</code>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">-</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑 ASR 配置：通义千问 Qwen-ASR（华东）')" type="button">编辑</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">本地 Whisper Large-v3</td>
+<td class="py-3.5 px-space-md text-text-secondary">自建服务</td>
+<td class="py-3.5 px-space-md text-text-secondary">OpenAI STT 兼容</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">whisper-large-v3</code>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">-</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-outline-variant transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑 ASR 配置：本地 Whisper Large-v3')" type="button">编辑</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 2: 总结模型（LLM） -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="flex items-center justify-between px-space-lg py-space-md border-b border-outline-variant">
+<h2 class="font-body-md text-body-md font-semibold text-text-main">总结模型（LLM）</h2>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-container text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150" onclick="openModal('新增总结配置')" type="button">
+<span>+ 新增总结配置</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background border-b border-outline-variant font-body-sm text-body-sm text-text-secondary">
+<th class="py-3 px-space-lg font-medium">配置名称</th>
+<th class="py-3 px-space-md font-medium">供应商</th>
+<th class="py-3 px-space-md font-medium">协议</th>
+<th class="py-3 px-space-md font-medium">模型</th>
+<th class="py-3 px-space-md font-medium">状态/默认</th>
+<th class="py-3 px-space-md font-medium">启用开关</th>
+<th class="py-3 px-space-lg font-medium text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">Claude 3.5 Sonnet 主力</td>
+<td class="py-3.5 px-space-md text-text-secondary">Anthropic</td>
+<td class="py-3.5 px-space-md text-text-secondary">Anthropic Messages</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">claude-3-5-sonnet-20241022</code>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-primary-fixed text-primary font-body-sm text-body-sm font-medium">默认</span>
+</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑总结配置：Claude 3.5 Sonnet 主力')" type="button">编辑</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">GPT-4o 标准</td>
+<td class="py-3.5 px-space-md text-text-secondary">OpenAI</td>
+<td class="py-3.5 px-space-md text-text-secondary">Chat Completions</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">gpt-4o</code>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">-</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑总结配置：GPT-4o 标准')" type="button">编辑</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">OpenAI o3-mini 推理</td>
+<td class="py-3.5 px-space-md text-text-secondary">OpenAI</td>
+<td class="py-3.5 px-space-md text-text-secondary">Responses</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">o3-mini</code>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">-</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑总结配置：OpenAI o3-mini 推理')" type="button">编辑</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">Gemini 2.5 Pro 长视频</td>
+<td class="py-3.5 px-space-md text-text-secondary">Google</td>
+<td class="py-3.5 px-space-md text-text-secondary">Gemini GenerateContent</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">gemini-2.5-pro</code>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">-</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑总结配置：Gemini 2.5 Pro 长视频')" type="button">编辑</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-medium text-text-main">DeepSeek-V3 备用</td>
+<td class="py-3.5 px-space-md text-text-secondary">DeepSeek</td>
+<td class="py-3.5 px-space-md text-text-secondary">Chat Completions</td>
+<td class="py-3.5 px-space-md">
+<code class="font-code-mono text-code-mono bg-background px-2 py-0.5 rounded-lg border border-outline-variant text-text-main">deepseek-chat</code>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">-</td>
+<td class="py-3.5 px-space-md">
+<button aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-outline-variant transition-colors duration-150 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface transition duration-150"></span>
+</button>
+</td>
+<td class="py-3.5 px-space-lg text-right whitespace-nowrap">
+<button class="text-primary-container hover:text-primary font-medium mr-3 transition-colors duration-150" onclick="testConnection(this)" type="button">测试连接</button>
+<button class="text-text-secondary hover:text-text-main font-medium transition-colors duration-150" onclick="openModal('编辑总结配置：DeepSeek-V3 备用')" type="button">编辑</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Lightweight Config Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 backdrop-blur-[1px]" id="config-modal">
+<div class="bg-surface border border-outline-variant rounded-full w-full max-w-md mx-4 shadow-lg overflow-hidden">
+<div class="flex items-center justify-between px-space-lg py-space-md border-b border-outline-variant">
+<h3 class="font-body-md text-body-md font-semibold text-text-main" id="modal-title">模型配置</h3>
+<button class="text-text-secondary hover:text-text-main p-1 rounded-lg" onclick="closeModal()" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md font-body-sm text-body-sm">
+<div>
+<label class="block text-text-secondary mb-1 font-medium">配置名称</label>
+<input class="w-full px-3 py-2 bg-background border border-outline-variant rounded-xl text-text-main focus:outline-none focus:border-primary" placeholder="例如：GPT-4o 标准" type="text"/>
+</div>
+<div>
+<label class="block text-text-secondary mb-1 font-medium">API Endpoint / Base URL</label>
+<input class="w-full px-3 py-2 bg-background border border-outline-variant rounded-xl font-code-mono text-code-mono text-text-main focus:outline-none focus:border-primary" placeholder="https://api.openai.com/v1" type="text"/>
+</div>
+<div>
+<label class="block text-text-secondary mb-1 font-medium">API Key</label>
+<input class="w-full px-3 py-2 bg-background border border-outline-variant rounded-xl font-code-mono text-code-mono text-text-main focus:outline-none focus:border-primary" placeholder="sk-••••••••••••••••" type="password"/>
+</div>
+</div>
+<div class="flex justify-end gap-space-sm px-space-lg py-space-md bg-background border-t border-outline-variant">
+<button class="px-4 py-2 rounded-xl border border-outline-variant bg-surface text-text-secondary hover:text-text-main font-body-sm text-body-sm font-medium transition-colors duration-150" onclick="closeModal()" type="button">取消</button>
+<button class="px-4 py-2 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-body-sm text-body-sm font-medium transition-colors duration-150" onclick="closeModal()" type="button">保存</button>
+</div>
+</div>
+</div>
+<script>
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const knob = btn.querySelector('span');
+      if (isChecked) {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-primary-container');
+        btn.classList.add('bg-outline-variant');
+        knob.classList.remove('translate-x-4');
+        knob.classList.add('translate-x-0');
+      } else {
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.remove('bg-outline-variant');
+        btn.classList.add('bg-primary-container');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-4');
+      }
+    }
+
+    function testConnection(btn) {
+      const originalText = btn.textContent;
+      btn.textContent = '测试中...';
+      btn.classList.add('opacity-70');
+      setTimeout(() => {
+        btn.textContent = '连接成功';
+        btn.classList.remove('opacity-70', 'text-primary-container', 'hover:text-primary');
+        btn.classList.add('text-success');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('text-success');
+          btn.classList.add('text-primary-container', 'hover:text-primary');
+        }, 2000);
+      }, 600);
+    }
+
+    function openModal(title) {
+      document.getElementById('modal-title').textContent = title;
+      const modal = document.getElementById('config-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('config-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body></html>

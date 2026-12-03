@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>存储管理 - Video Knowledge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#1a1b22",
+            "warning": "#885B12",
+            "on-tertiary-container": "#ffc7a2",
+            "on-primary-container": "#cacfff",
+            "surface-variant": "#e3e1ea",
+            "surface": "#FFFFFF",
+            "surface-bright": "#fbf8ff",
+            "on-primary-fixed": "#00105c",
+            "surface-container-highest": "#e3e1ea",
+            "on-secondary-fixed": "#0f1c2c",
+            "surface-container-lowest": "#ffffff",
+            "background": "#F7F8FA",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#293ca0",
+            "error": "#AE3434",
+            "success": "#19734A",
+            "surface-tint": "#4355b9",
+            "on-secondary-fixed-variant": "#3b485a",
+            "primary": "#24389c",
+            "error-container": "#ffdad6",
+            "surface-container": "#efedf6",
+            "inverse-on-surface": "#f2eff9",
+            "on-tertiary-fixed": "#301400",
+            "text-secondary": "#586578",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#bac3ff",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e9e7f0",
+            "inverse-surface": "#2f3037",
+            "on-surface-variant": "#454652",
+            "surface-container-low": "#f4f2fc",
+            "tertiary": "#6c3400",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#586578",
+            "secondary-fixed-dim": "#bac7dd",
+            "outline": "#757684",
+            "on-tertiary-fixed-variant": "#713700",
+            "secondary-fixed": "#d6e3fa",
+            "outline-variant": "#c5c5d4",
+            "text-main": "#18212F",
+            "primary-container": "#3f51b5",
+            "secondary": "#525f72",
+            "tertiary-fixed-dim": "#ffb784",
+            "primary-fixed": "#dee0ff",
+            "surface-dim": "#dbd9e2",
+            "tertiary-fixed": "#ffdcc6",
+            "tertiary-container": "#8f4700",
+            "on-surface": "#1a1b22",
+            "inverse-primary": "#bac3ff",
+            "on-error": "#ffffff",
+            "secondary-container": "#d6e3fa"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code-mono": ["JetBrains Mono"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["26px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "code-mono": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (60px) -->
+<header class="fixed top-0 left-0 right-0 h-[60px] z-30 bg-surface border-b border-outline-variant flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-space-sm">
+<button aria-label="打开菜单" class="md:hidden p-1.5 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-lg text-headline-lg text-text-main tracking-tight">Video Knowledge</span>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- Global Search -->
+<div class="relative hidden sm:block w-72 lg:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-background border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main placeholder:text-text-secondary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="搜索视频、转录或笔记..." type="text"/>
+</div>
+<!-- Settings Action -->
+<a class="p-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#settings" title="系统设置">
+<span class="material-symbols-outlined">settings</span>
+</a>
+<!-- User Avatar -->
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container flex-shrink-0">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Minimalist corporate user avatar portrait in a clean light-mode studio setting, soft neutral background with subtle slate and indigo tones, professional and calm expression, high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ1e34ixftV8vEStonT-Zu7FtT3gtRVOlx6kF1qhAgsD-X6bV8ME9sA4ZnigHV9Edh5AJM_IpcroMGenecPt45HcwxuiRFc901SDjYVrNOZ11NSU5GbO4Ld48BNoICsKSETXc99Kgc6MgG4tiMxYK22Wp-smtU7dkPpSr40TrZsBx1YlELLzquo68y_w-7jzPjFGaFGC4b7Hjwr3tVMFNLWkY7pLAxZJ35ofB_2EOFgjY6FozEPk74xw-rweOxVQ"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-[60px]">
+<!-- SideNavBar (216px fixed left) -->
+<aside class="fixed top-[60px] left-0 bottom-0 w-[216px] z-20 bg-surface border-r border-outline-variant flex flex-col h-[calc(100vh-60px)] py-space-md px-space-sm -translate-x-full md:translate-x-0 transition-transform duration-200" id="sidebar">
+<!-- Workspace Header -->
+<div class="px-3 pb-space-md mb-space-sm border-b border-outline-variant">
+<div class="font-body-md text-body-md font-semibold text-text-main leading-tight">工作空间</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">个人视频知识库</div>
+</div>
+<!-- Navigation List -->
+<nav class="flex-1 overflow-y-auto space-y-space-md">
+<!-- Group: 工作空间 -->
+<div>
+<div class="px-3 mb-1.5 font-body-sm text-body-sm font-medium text-text-secondary">工作空间</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>仪表盘</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span>视频库</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span>任务管理</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>总结模板</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Group: 系统管理 -->
+<div>
+<div class="px-3 mb-1.5 font-body-sm text-body-sm font-medium text-text-secondary">系统管理</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span>模型配置</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>用量统计</span>
+</a>
+</li>
+<li>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm font-semibold bg-primary-container text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">storage</span>
+<span>存储管理</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>系统设置</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[216px] p-space-lg lg:p-space-xl min-w-0">
+<div class="max-w-5xl mx-auto space-y-space-lg">
+<!-- Page Header -->
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg text-headline-lg text-text-main">存储管理</h1>
+</div>
+<!-- Card 1: 本地存储概览与分类管理卡片 -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<!-- Overview Header -->
+<div class="p-space-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="space-y-2 flex-1 max-w-md">
+<div class="flex items-baseline justify-between">
+<span class="font-body-md text-body-md font-semibold text-text-main">本地存储空间</span>
+<span class="font-body-sm text-body-sm text-text-secondary" id="total-storage-text">已占用 <strong class="text-text-main font-semibold">18.4 GB</strong> / 100 GB</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="total-storage-bar" style="width: 18.4%;"></div>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded-xl font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150 flex-shrink-0" id="clear-all-btn" type="button">
+<span class="material-symbols-outlined">cleaning_services</span>
+<span>立即清理全部缓存</span>
+</button>
+</div>
+<!-- Local File Categories Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-background">
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary">文件分类</th>
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary">当前占用空间</th>
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary">保留周期</th>
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm font-medium text-text-main">原始视频文件</td>
+<td class="py-3.5 px-space-lg font-code-mono text-code-mono text-text-main category-size">14.2 GB</td>
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm text-text-secondary">30 天</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="manual-clean-btn px-3 py-1.5 border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main hover:bg-surface-container-low transition-colors duration-150" type="button">手动清理</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm font-medium text-text-main">临时音频与转录缓存</td>
+<td class="py-3.5 px-space-lg font-code-mono text-code-mono text-text-main category-size" data-cache="true">3.6 GB</td>
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm text-text-secondary">7 天</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="manual-clean-btn px-3 py-1.5 border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main hover:bg-surface-container-low transition-colors duration-150" type="button">手动清理</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm font-medium text-text-main">缩略图与导出文件</td>
+<td class="py-3.5 px-space-lg font-code-mono text-code-mono text-text-main category-size" data-cache="true">620 MB</td>
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm text-text-secondary">永久保留</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="manual-clean-btn px-3 py-1.5 border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main hover:bg-surface-container-low transition-colors duration-150" type="button">手动清理</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Card 2: 私有 OSS 临时音频对象列表卡片 -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-space-lg py-space-md border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-body-md text-body-md font-semibold text-text-main">私有 OSS 临时音频对象</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-background">
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary">任务</th>
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary">目标</th>
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary">清理状态</th>
+<th class="py-3 px-space-lg font-body-sm text-body-sm font-medium text-text-secondary text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm font-medium text-text-main">PostgreSQL 事务与 MVCC 原理</td>
+<td class="py-3.5 px-space-lg font-code-mono text-code-mono text-text-secondary">oss://vk-temp-audio/task_8921/audio.mp3</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-2 font-body-sm text-body-sm text-success font-medium">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+                      已清理
+                    </span>
+</td>
+<td class="py-3.5 px-space-lg text-right font-body-sm text-body-sm text-text-secondary">-</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm font-medium text-text-main">AI Agent 架构设计与实践</td>
+<td class="py-3.5 px-space-lg font-code-mono text-code-mono text-text-secondary">oss://vk-temp-audio/task_8924/audio.mp3</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-2 font-body-sm text-body-sm text-warning font-medium">
+<span class="w-2 h-2 rounded-full bg-warning"></span>
+                      待清理
+                    </span>
+</td>
+<td class="py-3.5 px-space-lg text-right font-body-sm text-body-sm text-text-secondary">-</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-space-lg font-body-sm text-body-sm font-medium text-text-main">技术分享直播录播</td>
+<td class="py-3.5 px-space-lg font-code-mono text-code-mono text-text-secondary">oss://vk-temp-audio/task_8918/audio.mp3</td>
+<td class="py-3.5 px-space-lg status-cell">
+<span class="inline-flex items-center gap-2 font-body-sm text-body-sm text-error font-medium">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                      清理失败
+                    </span>
+</td>
+<td class="py-3.5 px-space-lg text-right action-cell">
+<button class="retry-btn px-3 py-1.5 border border-outline-variant rounded-xl font-body-sm text-body-sm text-primary font-medium hover:bg-surface-container-low transition-colors duration-150" type="button">重试</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-background/20 z-10 hidden md:hidden" id="sidebar-backdrop"></div>
+<script>
+    // Mobile drawer toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleSidebar);
+    backdrop.addEventListener('click', toggleSidebar);
+
+    // Manual clean button interaction
+    document.querySelectorAll('.manual-clean-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const sizeCell = row.querySelector('.category-size');
+        sizeCell.textContent = '0 B';
+        btn.disabled = true;
+        btn.textContent = '已清理';
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      });
+    });
+
+    // Clear all cache interaction
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+      document.querySelectorAll('.category-size[data-cache="true"]').forEach(cell => {
+        cell.textContent = '0 B';
+        const btn = cell.closest('tr').querySelector('.manual-clean-btn');
+        btn.disabled = true;
+        btn.textContent = '已清理';
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      });
+      document.getElementById('total-storage-text').innerHTML = '已占用 <strong class="text-text-main font-semibold">14.2 GB</strong> / 100 GB';
+      document.getElementById('total-storage-bar').style.width = '14.2%';
+    });
+
+    // Retry OSS cleanup interaction
+    document.querySelectorAll('.retry-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const statusCell = row.querySelector('.status-cell');
+        const actionCell = row.querySelector('.action-cell');
+        statusCell.innerHTML = `
+          <span class="inline-flex items-center gap-2 font-body-sm text-body-sm text-success font-medium">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            已清理
+          </span>
+        `;
+        actionCell.innerHTML = '<span class="font-body-sm text-body-sm text-text-secondary">-</span>';
+      });
+    });
+  </script>
+</body></html>

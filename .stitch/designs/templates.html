@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>总结模板 - Video Knowledge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#586578",
+            "surface-container": "#efedf6",
+            "secondary-container": "#d6e3fa",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "outline": "#757684",
+            "surface-container-low": "#f4f2fc",
+            "on-tertiary-fixed-variant": "#713700",
+            "outline-variant": "#c5c5d4",
+            "tertiary-fixed-dim": "#ffb784",
+            "on-background": "#1a1b22",
+            "error": "#AE3434",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#00105c",
+            "secondary-fixed-dim": "#bac7dd",
+            "on-surface-variant": "#454652",
+            "inverse-primary": "#bac3ff",
+            "on-tertiary-fixed": "#301400",
+            "surface-bright": "#fbf8ff",
+            "tertiary": "#6c3400",
+            "surface": "#FFFFFF",
+            "on-secondary-fixed-variant": "#3b485a",
+            "background": "#F7F8FA",
+            "surface-variant": "#e3e1ea",
+            "secondary-fixed": "#d6e3fa",
+            "warning": "#885B12",
+            "on-primary-container": "#cacfff",
+            "surface-dim": "#dbd9e2",
+            "on-secondary-fixed": "#0f1c2c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#293ca0",
+            "inverse-on-surface": "#f2eff9",
+            "primary-container": "#3f51b5",
+            "error-container": "#ffdad6",
+            "primary": "#24389c",
+            "tertiary-container": "#8f4700",
+            "on-tertiary-container": "#ffc7a2",
+            "text-main": "#18212F",
+            "primary-fixed-dim": "#bac3ff",
+            "surface-tint": "#4355b9",
+            "text-secondary": "#586578",
+            "surface-container-high": "#e9e7f0",
+            "primary-fixed": "#dee0ff",
+            "on-surface": "#1a1b22",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#e3e1ea",
+            "inverse-surface": "#2f3037",
+            "secondary": "#525f72",
+            "tertiary-fixed": "#ffdcc6",
+            "success": "#19734A",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-md": [
+              "Inter"
+            ],
+            "code-mono": [
+              "JetBrains Mono"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "code-mono": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "26px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar: 60px fixed height -->
+<header class="fixed top-0 left-0 right-0 h-[60px] z-30 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">play_lesson</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-text-main dark:text-inverse-on-surface tracking-tight font-bold">Video Knowledge</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-background border border-outline-variant rounded-xl font-body-sm text-body-sm text-text-main placeholder:text-text-secondary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="搜索视频、转录或笔记..." type="text"/>
+</div>
+<button aria-label="系统设置" class="w-9 h-9 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A clean, minimalist studio portrait of a young East Asian software engineer wearing glasses and a dark navy crewneck sweater, soft diffused light-mode studio lighting, neutral off-white background, crisp corporate modern aesthetic matching a light workspace UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY6wQ0zxm-9lV1B_EvMFL-wGc_ZFJ7m_87BDLq8qrpSWWGYRelkPkc5GWZnD-M76C5ks7E0Yv6ovdfCGjT42vWVV_Sdy940WXB9NgfLD62d9O80-OnfZUKEo9h8cez51oM5QZUXS-D2c7KUpNUhzfw3Z_ENnjUUXjYJaH9fz6j0LV9Z2WbulzFZPzwKJUgy_lAvM1XEcKdZSgMBJG67QWq4Jwy8QJ94DzK8P6zk8rbGmE5lVcvh1S4eUy29tljCA"/>
+</div>
+</header>
+<!-- Main Shell -->
+<div class="flex pt-[60px] min-h-screen">
+<!-- SideNavBar: 216px fixed left -->
+<aside class="fixed left-0 top-[60px] bottom-0 w-[216px] bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col h-[calc(100vh-60px)] py-space-md px-space-sm overflow-y-auto z-20">
+<!-- Group 1: 工作空间 -->
+<div class="mb-6">
+<div class="px-3 mb-2">
+<p class="font-body-sm text-body-sm font-semibold text-text-secondary">工作空间</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>仪表盘</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">video_library</span>
+<span>视频库</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+<span>任务管理</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm bg-primary-container text-on-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">description</span>
+<span>总结模板</span>
+</a>
+</nav>
+</div>
+<!-- Group 2: 系统管理 -->
+<div>
+<div class="px-3 mb-2">
+<p class="font-body-sm text-body-sm font-semibold text-text-secondary">系统管理</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>模型配置</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>用量统计</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">storage</span>
+<span>存储管理</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-sm text-body-sm text-text-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>系统设置</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant px-3">
+<p class="font-body-sm text-body-sm text-text-secondary">个人视频知识库</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[216px] p-space-lg min-w-0">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-space-lg">
+<h1 class="font-headline-lg text-headline-lg text-text-main">总结模板</h1>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary rounded-xl font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>新增模板</span>
+</button>
+</div>
+<!-- Two-Column Split Layout -->
+<div class="flex gap-space-lg items-start">
+<!-- Left Template List (~280px) -->
+<section class="w-[280px] shrink-0 bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant bg-surface-container-low/50">
+<span class="font-body-sm text-body-sm font-semibold text-text-secondary">模板列表 (3)</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Template 1: 通用知识 -->
+<button class="template-item w-full text-left p-4 hover:bg-surface-container-low transition-colors duration-150" data-template="general" type="button">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-semibold text-text-main">通用知识</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-text-secondary font-body-sm text-body-sm">内置</span>
+<span class="font-code-mono text-code-mono text-text-secondary">v1.2</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary line-clamp-2">适用于科普、访谈、演讲等常规视频内容的结构化提炼。</p>
+</button>
+<!-- Template 2: 技术教程 (Active) -->
+<button class="template-item w-full text-left p-4 bg-primary-fixed/40 border-l-4 border-l-primary-container transition-colors duration-150" data-template="tech" type="button">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-semibold text-primary">技术教程</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-body-sm text-body-sm">内置</span>
+<span class="font-code-mono text-code-mono text-primary">v2.1</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">适用于编程教学、架构解析与实操演示，自动提取代码与命令。</p>
+</button>
+<!-- Template 3: 直播录播 -->
+<button class="template-item w-full text-left p-4 hover:bg-surface-container-low transition-colors duration-150" data-template="live" type="button">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-semibold text-text-main">直播录播</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-text-secondary font-body-sm text-body-sm">内置</span>
+<span class="font-code-mono text-code-mono text-text-secondary">v1.0</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary line-clamp-2">适用于长时直播回放、Q&amp;A 问答与会议纪要按时间轴整理。</p>
+</button>
+</div>
+</section>
+<!-- Right Template Detail & Editor -->
+<section class="flex-1 min-w-0 bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<!-- Top Action Bar -->
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-lg text-headline-lg text-text-main" id="detail-title">技术教程</h2>
+<div class="relative inline-flex items-center">
+<select aria-label="选择版本" class="h-8 pl-2.5 pr-7 rounded-xl border border-outline-variant bg-background font-code-mono text-code-mono text-text-main focus:outline-none focus:border-primary-container">
+<option selected="" value="v2.1">v2.1</option>
+<option value="v2.0">v2.0</option>
+<option value="v1.0">v1.0</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-main font-body-sm text-body-sm font-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-outline-variant bg-surface text-text-main font-body-sm text-body-sm font-medium hover:bg-surface-container-low transition-colors duration-150" id="btn-edit-prompt" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>编辑</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary-container text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>保存为新版本</span>
+</button>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="px-6 border-b border-outline-variant flex items-center gap-6 overflow-x-auto">
+<button class="tab-btn py-3 border-b-2 border-primary-container text-primary font-body-sm text-body-sm font-semibold whitespace-nowrap" data-tab="prompt" type="button">
+              提示词
+            </button>
+<button class="tab-btn py-3 border-b-2 border-transparent text-text-secondary hover:text-text-main font-body-sm text-body-sm font-medium whitespace-nowrap transition-colors duration-150" data-tab="preview" type="button">
+              效果预览
+            </button>
+<button class="tab-btn py-3 border-b-2 border-transparent text-text-secondary hover:text-text-main font-body-sm text-body-sm font-medium whitespace-nowrap transition-colors duration-150" data-tab="history" type="button">
+              版本记录
+            </button>
+</div>
+<!-- Tab 1: 提示词 (Prompt Editor) -->
+<div class="tab-panel p-6" id="tab-prompt">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm font-semibold text-text-main">System Prompt</span>
+<span class="font-body-sm text-body-sm text-text-secondary">支持变量：</span>
+<code class="px-1.5 py-0.5 rounded bg-surface-container font-code-mono text-code-mono text-primary">{{transcript}}</code>
+<code class="px-1.5 py-0.5 rounded bg-surface-container font-code-mono text-code-mono text-primary">{{duration}}</code>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary" id="edit-status">只读模式</span>
+</div>
+<textarea class="w-full p-4 rounded-xl border border-outline-variant bg-background font-code-mono text-code-mono text-text-main leading-relaxed focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-y" id="prompt-textarea" readonly="" rows="16">你是一位资深技术文档工程师。请根据以下视频转录文本（总时长：{{duration}}）生成结构化的技术学习笔记。
+
+### 输出结构要求：
+1. **内容概述**：用 2-3 句话概括视频的核心技术主题、适用场景与前置知识。
+2. **核心步骤**：按逻辑顺序列出关键实现步骤或原理解析，每条需附带对应的时间戳 `[MM:SS]`。
+3. **关键代码/命令**：提取视频中出现的所有终端命令、配置文件或核心代码片段，使用标准 Markdown 代码块包裹并标注语言类型。
+4. **术语表**：列出视频中提及的专业术语及简明解释。
+
+### 约束条件：
+- 保持技术表述严谨，保留英文原词（如 MVCC、ReadView、Snapshot）。
+- 忽略口语化填充词与无关寒暄。
+
+### 转录内容：
+{{transcript}}</textarea>
+</div>
+<!-- Tab 2: 效果预览 (Output Preview) -->
+<div class="tab-panel p-6 hidden" id="tab-preview">
+<div class="max-w-[760px] space-y-6">
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-text-main mb-2">内容概述</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  本视频深入解析了 MySQL InnoDB 存储引擎中的多版本并发控制（MVCC）机制，重点阐述了隐藏字段、Undo Log 版本链以及 ReadView 快照读的可见性判断规则，适合具备基础 SQL 经验的后端开发者。
+                </p>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<h3 class="font-body-md text-body-md font-semibold text-text-main mb-3">MVCC 基本原理</h3>
+<ul class="space-y-2.5">
+<li class="flex items-start gap-3">
+<span class="font-code-mono text-code-mono text-primary bg-primary-fixed/50 px-1.5 py-0.5 rounded shrink-0">02:14</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">每行记录包含三个隐藏字段：<code class="font-code-mono text-code-mono text-text-main">DB_TRX_ID</code>（最近修改事务 ID）、<code class="font-code-mono text-code-mono text-text-main">DB_ROLL_PTR</code>（回滚指针）与 <code class="font-code-mono text-code-mono text-text-main">DB_ROW_ID</code>。</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="font-code-mono text-code-mono text-primary bg-primary-fixed/50 px-1.5 py-0.5 rounded shrink-0">06:48</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">每次更新操作都会将旧版本写入 Undo Log，并通过回滚指针串联成单向版本链。</span>
+</li>
+</ul>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<h3 class="font-body-md text-body-md font-semibold text-text-main mb-3">事务快照与可见性</h3>
+<ul class="space-y-2.5">
+<li class="flex items-start gap-3">
+<span class="font-code-mono text-code-mono text-primary bg-primary-fixed/50 px-1.5 py-0.5 rounded shrink-0">11:30</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">在可重复读（RR）隔离级别下，事务仅在首次执行快照读时生成 ReadView。</span>
+</li>
+</ul>
+<pre class="mt-3 p-3 rounded-xl bg-background border border-outline-variant font-code-mono text-code-mono text-text-main overflow-x-auto">SELECT * FROM accounts WHERE id = 1001; -- 快照读，基于 ReadView 判断可见性</pre>
+</div>
+</div>
+</div>
+<!-- Tab 3: 版本记录 (Version History) -->
+<div class="tab-panel p-6 hidden" id="tab-history">
+<div class="divide-y divide-outline-variant border border-outline-variant rounded-xl overflow-hidden">
+<!-- v2.1 -->
+<div class="p-4 flex items-center justify-between bg-primary-fixed/20">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-code-mono text-code-mono font-semibold text-primary">v2.1</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-body-sm text-body-sm">当前版本</span>
+<span class="font-body-sm text-body-sm text-text-secondary">2025-05-10</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-main">优化代码片段提取规则，支持自动识别终端命令与配置文件语言类型。</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-text-main hover:bg-surface-container-low transition-colors duration-150" type="button">查看</button>
+</div>
+</div>
+<!-- v2.0 -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors duration-150">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-code-mono text-code-mono font-semibold text-text-main">v2.0</span>
+<span class="font-body-sm text-body-sm text-text-secondary">2025-04-28</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">增加时间码与术语表输出，规范核心步骤的段落格式。</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-text-main hover:bg-surface-container-low transition-colors duration-150" type="button">查看</button>
+<button class="px-3 py-1 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-primary hover:bg-primary-fixed/40 transition-colors duration-150" type="button">恢复</button>
+</div>
+</div>
+<!-- v1.0 -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors duration-150">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-code-mono text-code-mono font-semibold text-text-main">v1.0</span>
+<span class="font-body-sm text-body-sm text-text-secondary">2025-04-01</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">初始内置版本。</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-text-main hover:bg-surface-container-low transition-colors duration-150" type="button">查看</button>
+<button class="px-3 py-1 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-primary hover:bg-primary-fixed/40 transition-colors duration-150" type="button">恢复</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // Tab switching logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('border-primary-container', 'text-primary', 'font-semibold');
+          b.classList.add('border-transparent', 'text-text-secondary', 'font-medium');
+        });
+        btn.classList.add('border-primary-container', 'text-primary', 'font-semibold');
+        btn.classList.remove('border-transparent', 'text-text-secondary', 'font-medium');
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // Edit mode toggle for Prompt textarea
+    const editBtn = document.getElementById('btn-edit-prompt');
+    const promptTextarea = document.getElementById('prompt-textarea');
+    const editStatus = document.getElementById('edit-status');
+
+    editBtn.addEventListener('click', () => {
+      const isReadOnly = promptTextarea.hasAttribute('readonly');
+      if (isReadOnly) {
+        promptTextarea.removeAttribute('readonly');
+        promptTextarea.classList.remove('bg-background');
+        promptTextarea.classList.add('bg-surface');
+        promptTextarea.focus();
+        editStatus.textContent = '编辑中';
+        editStatus.classList.add('text-primary');
+      } else {
+        promptTextarea.setAttribute('readonly', true);
+        promptTextarea.classList.add('bg-background');
+        promptTextarea.classList.remove('bg-surface');
+        editStatus.textContent = '只读模式';
+        editStatus.classList.remove('text-primary');
+      }
+    });
+  </script>
+</body></html>
