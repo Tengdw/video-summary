@@ -7,13 +7,11 @@ import {
   FileText,
   LayoutDashboard,
   Menu,
-  PanelsTopLeft,
   Search,
+  X,
   Settings,
   SlidersHorizontal,
   SquarePlay,
-  UserRound,
-  X,
 } from "./Icons";
 
 export const navGroups = [
@@ -38,10 +36,11 @@ export const navGroups = [
 ];
 interface ShellProps {
   readonly page: string;
+  readonly reading: boolean;
   readonly children: ReactNode;
   readonly onSearch: (value: string) => void;
 }
-export default function Shell({ page, children, onSearch }: ShellProps) {
+export default function Shell({ page, reading, children, onSearch }: ShellProps) {
   const [drawer, setDrawer] = useState(false);
   const [term, setTerm] = useState("");
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -64,60 +63,18 @@ export default function Shell({ page, children, onSearch }: ShellProps) {
   }, [drawer]);
   return (
     <div className="app-shell">
-      {drawer && (
-        <button
-          aria-label="关闭导航遮罩"
-          className="nav-scrim"
-          onClick={() => setDrawer(false)}
-        />
-      )}
-      <aside
-        className={"side-nav" + (drawer ? " opened" : "")}
-        aria-label="主导航"
-      >
-        <div className="brand-bar">
-          <a href="#/videos" className="brand">
-            <span className="brand-symbol">
-              <PanelsTopLeft size={18} />
-            </span>
-            Video Knowledge
-          </a>
-          <button
-            className="icon mobile-close"
-            aria-label="关闭导航"
-            onClick={() => setDrawer(false)}
-          >
-            <X size={19} />
-          </button>
-        </div>
-        {navGroups.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
-            <h2>{group.title}</h2>
-            {group.items.map(({ id, name, icon: Icon }) => (
-              <a
-                key={id}
-                href={"#/" + id}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => setDrawer(false)}
-              >
-                <Icon size={18} />
-                {name}
-              </a>
-            ))}
-          </nav>
-        ))}
-      </aside>
       <header className="top-bar">
         <button
           className="icon mobile-menu"
           ref={menuButton}
-          aria-label="打开导航"
+          aria-label={drawer ? "关闭导航" : "打开导航"}
+          aria-controls="workspace-navigation"
           aria-expanded={drawer}
-          onClick={() => setDrawer(true)}
+          onClick={() => setDrawer(!drawer)}
         >
-          <Menu size={21} />
+          {drawer ? <X size={21} /> : <Menu size={21} />}
         </button>
-        <a className="mobile-brand" href="#/videos">
+        <a className="brand" href="#/videos">
           Video Knowledge
         </a>
         <form
@@ -133,7 +90,8 @@ export default function Shell({ page, children, onSearch }: ShellProps) {
           </button>
           <input
             aria-label="全局搜索"
-            placeholder="搜索视频标题或作者…"
+            type="search"
+            placeholder="全局搜索…"
             value={term}
             onChange={(e) => setTerm(e.target.value)}
           />
@@ -141,10 +99,47 @@ export default function Shell({ page, children, onSearch }: ShellProps) {
         <a className="icon" aria-label="系统设置" href="#/settings">
           <Settings size={18} />
         </a>
-        <span className="profile" aria-label="个人工作空间">
-          <UserRound size={17} />
-        </span>
+        <img className="profile" src="/profile.jpg" alt="个人工作空间头像" width="32" height="32" />
       </header>
+      {drawer && (
+        <button
+          tabIndex={-1}
+          aria-label="关闭导航遮罩"
+          className="nav-scrim"
+          onClick={() => setDrawer(false)}
+        />
+      )}
+      <aside
+        className={"side-nav" + (drawer ? " opened" : "")}
+        id="workspace-navigation"
+        aria-label="主导航"
+      >
+        {reading && (
+          <div className="workspace-identity">
+            <SquarePlay size={24} />
+            <div>
+              <strong>工作空间</strong>
+              <small>个人视频知识库</small>
+            </div>
+          </div>
+        )}
+        {navGroups.map((group) => (
+          <nav key={group.title} aria-label={group.title}>
+            {!reading && <h2>{group.title}</h2>}
+            {group.items.map(({ id, name, icon: Icon }) => (
+              <a
+                key={id}
+                href={"#/" + id}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => setDrawer(false)}
+              >
+                <Icon size={18} />
+                {name}
+              </a>
+            ))}
+          </nav>
+        ))}
+      </aside>
       <main className={"workspace page-" + page} id="main">
         {children}
       </main>

@@ -252,7 +252,7 @@ export function versionBody(content: ReadingContent, version: Version): string {
     ? content.overview.split("。")[0] + "。"
     : content.overview;
   return (
-    `## 内容概述\n\n${overview}\n\n---\n\n` +
+    `## 内容概述\n\n${overview}\n\n---\n\n## 核心知识点\n\n` +
     content.chapters
       .map(
         (chapter) =>

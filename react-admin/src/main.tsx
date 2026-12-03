@@ -103,6 +103,7 @@ function App() {
   return (
     <Shell
       page={page}
+      reading={page === "videos" && !!video}
       onSearch={(term) => {
         setQuery(term);
         location.hash = "#/videos";

@@ -5,6 +5,12 @@ interface ReadingBodyProps {
   readonly duration: number;
   readonly onSeek: (seconds: number) => void;
 }
+const chapterHeading = /^### \[(\d+):(\d{2})\] (.*)$/;
+
+function isParagraph(block: string) {
+  return block !== "---" && !block.startsWith("## ") && !chapterHeading.test(block);
+}
+
 export function InlineText({ text }: { readonly text: string }) {
   return (
     <>
@@ -25,17 +31,20 @@ export default function ReadingBody({
   duration,
   onSeek,
 }: ReadingBodyProps) {
+  const blocks = body.split("\n\n");
   return (
     <div className="reader-body">
-      {body.split("\n\n").map((block, index) => {
+      {blocks.map((block, index) => {
         if (block === "---") return <hr key={index} />;
         if (block.startsWith("## "))
           return <h2 key={index}>{block.slice(3)}</h2>;
-        const chapter = block.match(/^### \[(\d+):(\d{2})\] (.*)$/);
+        const chapter = block.match(chapterHeading);
         if (chapter) {
           const seconds = Number(chapter[1]) * 60 + Number(chapter[2]);
+          const next = blocks[index + 1];
+          const text = next !== undefined && isParagraph(next) ? next : "";
           return (
-            <h3 key={index}>
+            <div key={index} className="reader-summary-point">
               {seconds <= duration ? (
                 <button
                   type="button"
@@ -50,10 +59,18 @@ export default function ReadingBody({
                   {chapter[1]}:{chapter[2]}
                 </span>
               )}
-              <span>{chapter[3]}</span>
-            </h3>
+              <div>
+                <h3>{chapter[3]}</h3>
+                {text && (
+                  <p>
+                    {"："}<InlineText text={text} />
+                  </p>
+                )}
+              </div>
+            </div>
           );
         }
+        if (index > 0 && chapterHeading.test(blocks[index - 1])) return null;
         return (
           <p key={index}>
             <InlineText text={block} />

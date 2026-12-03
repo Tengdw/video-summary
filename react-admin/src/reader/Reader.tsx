@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Search, X } from "../Icons";
 import type { Options, Provider, Template, Video } from "../model";
 import { formatTime } from "./content";
 import Player from "./Player";
@@ -33,65 +34,112 @@ function ReaderPage({
   const [regenerating, setRegenerating] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tabId = useId();
+  const actionsRef = useRef<HTMLDetailsElement>(null);
+  const moreRef = useRef<HTMLElement>(null);
   const activeJob = ["排队中", "转录中", "总结中"].includes(video.status);
   const canRegenerate = reader.hasTranscript && !activeJob;
   const model = providers.find(
     (provider) => provider.id === reader.version?.model,
   );
+  useEffect(() => {
+    function closeOutside(event: PointerEvent) {
+      const actions = actionsRef.current;
+      if (actions?.open && !actions.contains(event.target as Node))
+        actions.open = false;
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
+  function closeActions() {
+    if (actionsRef.current) actionsRef.current.open = false;
+    moreRef.current?.focus();
+  }
   return (
     <div className="reader">
-      <a className="reader-back" href="#/videos">
-        ← <span>返回视频库</span>
-      </a>
-      <header className="reader-header">
-        <div className="reader-heading">
-          <h1 className="page-title">{video.title}</h1>
-          <p>
-            {video.platform} · {formatTime(video.duration)} ·{" "}
-            {reader.version?.template ?? video.options.template}
-            <span className="reader-author"> · {video.author}</span>
-          </p>
-        </div>
-        <div className="reader-actions">
-          <select
-            aria-label="选择总结版本"
-            value={reader.version?.id ?? ""}
-            onChange={(e) => reader.setSelectedId(Number(e.target.value))}
-            disabled={!video.versions.length}
-          >
-            {!video.versions.length && <option value="">暂无成功版本</option>}
-            {[...video.versions]
-              .sort((a, b) => b.id - a.id)
-              .map((version) => (
-                <option key={version.id} value={version.id}>
-                  版本 v{version.id}
-                </option>
-              ))}
-          </select>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => setRegenerating(true)}
-            disabled={!canRegenerate}
-            title={
-              !reader.hasTranscript
-                ? "转录完成后可重新总结"
-                : activeJob
-                  ? "当前任务完成后可重新总结"
-                  : "从当前版本重新总结"
+      <div className="reader-action-row">
+        <a className="reader-back" href="#/videos">
+          <span aria-hidden="true">←</span> 返回视频库
+        </a>
+        <details
+          ref={actionsRef}
+          className="reader-more"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && actionsRef.current?.open) {
+              event.preventDefault();
+              closeActions();
             }
-          >
-            <span aria-hidden="true">↻</span> 重新总结
-          </button>
-          <button
-            type="button"
-            className="btn reader-export"
-            disabled={!reader.version}
-            onClick={reader.download}
-          >
-            <span aria-hidden="true">↓</span> 导出 Markdown
-          </button>
-        </div>
+          }}
+          onBlur={(event) => {
+            if (
+              event.relatedTarget &&
+              !event.currentTarget.contains(event.relatedTarget)
+            )
+              event.currentTarget.open = false;
+          }}
+        >
+          <summary ref={moreRef}>
+            <span className="reader-more-icon" aria-hidden="true">
+              •••
+            </span>
+            更多
+          </summary>
+          <div className="reader-actions">
+            <label>
+              总结版本
+              <select
+                aria-label="选择总结版本"
+                value={reader.version?.id ?? ""}
+                onChange={(e) => reader.setSelectedId(Number(e.target.value))}
+                disabled={!video.versions.length}
+              >
+                {!video.versions.length && <option value="">暂无成功版本</option>}
+                {[...video.versions]
+                  .sort((a, b) => b.id - a.id)
+                  .map((version) => (
+                    <option key={version.id} value={version.id}>
+                      版本 v{version.id}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                closeActions();
+                setRegenerating(true);
+              }}
+              disabled={!canRegenerate}
+              title={
+                !reader.hasTranscript
+                  ? "转录完成后可重新总结"
+                  : activeJob
+                    ? "当前任务完成后可重新总结"
+                    : "从当前版本重新总结"
+              }
+            >
+              <span aria-hidden="true">↻</span> 重新总结
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={!reader.version}
+              onClick={() => {
+                reader.download();
+                closeActions();
+              }}
+            >
+              <span aria-hidden="true">↓</span> 导出 Markdown
+            </button>
+          </div>
+        </details>
+      </div>
+      <header className="reader-header">
+        <h1 className="page-title">{video.title}</h1>
+        <p>
+          {video.platform} · {formatTime(video.duration)} ·{" "}
+          {reader.version?.template ?? video.options.template}
+        </p>
       </header>
       {video.status !== "已完成" && (
         <div
@@ -168,7 +216,6 @@ function ReaderPage({
             />
           ) : (
             <div className="reader-empty">
-              <span aria-hidden="true">≡</span>
               <h2>尚无成功的总结版本</h2>
               <p>
                 {reader.hasTranscript
@@ -208,7 +255,7 @@ function ReaderPage({
                 ]
                   .filter((chapter) => chapter.time <= video.duration)
                   .map((chapter) => (
-                    <div key={chapter.time}>
+                    <div key={`${chapter.time}-${chapter.title}`}>
                       <button
                         type="button"
                         className="reader-timestamp"
@@ -235,8 +282,8 @@ function ReaderPage({
         {reader.tab === "transcript" && (
           <>
             <div className="reader-transcript-toolbar">
-              <label className="reader-search">
-                <span aria-hidden="true">⌕</span>
+              <div className="reader-search">
+                <Search size={18} />
                 <input
                   type="search"
                   aria-label="查找转录"
@@ -250,10 +297,10 @@ function ReaderPage({
                     aria-label="清除查找"
                     onClick={() => reader.setQuery("")}
                   >
-                    ×
+                    <X size={16} />
                   </button>
                 )}
-              </label>
+              </div>
               <button
                 type="button"
                 className="btn"
